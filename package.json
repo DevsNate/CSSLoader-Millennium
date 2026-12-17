@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "css-loader-millennium",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Loads DeckThemes CSS Loader themes into Steam's desktop and Big Picture windows.",
   "author": "DevsNate",
   "license": "GPL-3.0-or-later",
