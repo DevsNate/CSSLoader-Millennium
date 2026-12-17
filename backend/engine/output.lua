@@ -33,8 +33,10 @@ local STARTUP_HEAD = [[(function(d){function m(t,u,c,s){if(s.length>2&&s[0]=='~'
     .. [[var f=function(n,w){try{var p=window.PLUGIN_LIST&&window.PLUGIN_LIST['css-loader'];]]
     .. [[if(p&&p.popupCreated)return p.popupCreated(n,w);var o=w.document,l=function(e){return e?[].slice.call(e.classList):[]},]]
     .. [[c=l(o.documentElement).concat(l(o.body),l(o.head)),t=o.title,g=/^SP BPM/.test(n)||t=='Steam Big Picture Mode',]]
-    .. [[u=String(w.location.href)+(g?' Valve Steam Gamepad/default Valve%20Steam%20Gamepad/default':'');]]
-    .. [[d.forEach(function(i){if(i.s==(g?'desktop':'gamepad'))return;if(i.t.some(function(s){return m(t,u,c,s)})){var e=o.createElement('style');]]
+    .. [[v=/^VR(-Desktop)?(_uid\d+)?$/.test(n),]]
+    .. [[u=String(w.location.href)+(g?' Valve Steam Gamepad/default Valve%20Steam%20Gamepad/default':'')]]
+    .. [[+(v?' Valve Steam Gamepad VR Valve%20Steam%20Gamepad%20VR':'');]]
+    .. [[d.forEach(function(i){if(i.s==(g||v?'desktop':'gamepad'))return;if(i.t.some(function(s){return m(t,u,c,s)})){var e=o.createElement('style');]]
     .. [[e.id=i.i;e.className='css-loader-style';e.textContent=i.c;o.head.appendChild(e)}})}catch(e){}};f.d=d;return f})(]]
 
 local function write_startup()

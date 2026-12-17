@@ -14,6 +14,11 @@ const STYLE_SELECTOR = 'style.css-loader-style';
 // its own styles last too; stop competing rather than loop.
 const REORDER_LIMIT = 20;
 
+// Steam's VR dashboard is Big Picture shown in the headset. Steam creates its
+// main window as "VR" ("VR-Desktop" for its desktop preview) with the user agent
+// "Valve Steam Gamepad VR", which Big Picture themes match.
+const VR_WINDOW = /^VR(-Desktop)?(_uid\d+)?$/;
+
 const classList = (element: Element | null | undefined) => (element ? [...element.classList] : []);
 
 class DocumentTab implements StyleTarget {
@@ -36,12 +41,16 @@ class DocumentTab implements StyleTarget {
     if (!this.alive()) return null;
     const doc = this.win.document;
     // document.open() gives a popup its opener's URL. Themes match the Big
-    // Picture window on the address Steam created it with; backend/main.lua
-    // does the same.
+    // Picture and VR windows on the address Steam created them with;
+    // backend/engine/output.lua does the same.
     const bigPicture = /^SP BPM/.test(this.name) || doc.title === 'Steam Big Picture Mode';
+    const vr = VR_WINDOW.test(this.name);
     return {
       title: doc.title,
-      url: String(this.win.location.href) + (bigPicture ? ' Valve Steam Gamepad/default Valve%20Steam%20Gamepad/default' : ''),
+      url:
+        String(this.win.location.href) +
+        (bigPicture ? ' Valve Steam Gamepad/default Valve%20Steam%20Gamepad/default' : '') +
+        (vr ? ' Valve Steam Gamepad VR Valve%20Steam%20Gamepad%20VR' : ''),
       classes: [...classList(doc.documentElement), ...classList(doc.body), ...classList(doc.head)],
     };
   }

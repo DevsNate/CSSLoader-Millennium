@@ -78,6 +78,15 @@ hub.setUiMode('gamepad');
 assert.deepEqual(syncs.at(-1).css, ['/*a*/', '/*b*/', '/*pad*/'], 'scope follows the UI mode');
 hub.setUiMode('desktop');
 assert.deepEqual(syncs.at(-1).css, ['/*a*/', '/*b*/']);
+
+// The VR dashboard is Big Picture: its themes apply there in desktop mode too.
+const vrUrl = 'https://steamloopback.host/index.html Valve Steam Gamepad VR Valve%20Steam%20Gamepad%20VR';
+assert.ok(matches(['bigpicture'], context('SteamVR', vrUrl)), 'Big Picture themes match the VR window');
+assert.ok(matches(['SP'], context('SteamVR', vrUrl)), 'legacy SP matches the VR window');
+hub.setStyles([style('a', ['Steam']), style('b', ['Steam']), style('pad', ['bigpicture', ...extendTabs(['bigpicture'])], 'gamepad'), style('desk', ['desktop', ...extendTabs(['desktop'])], 'desktop')]);
+assert.deepEqual(hub.itemsFor(context('SteamVR', vrUrl)).map((item) => item.id), ['pad'], 'gamepad scope in desktop mode, desktop themes left out');
+hub.setStyles([style('a', ['Steam']), style('b', ['Steam']), style('other', ['Menu']), style('pad', ['Steam'], 'gamepad')]);
+assert.deepEqual(syncs.at(-1).css, ['/*a*/', '/*b*/']);
 hub.setStyles([style('b', ['Steam']), style('a2', ['Steam'])]);
 assert.deepEqual(syncs.at(-1).ids, ['b', 'a2'], 'order comes from the backend');
 

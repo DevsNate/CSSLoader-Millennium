@@ -4,6 +4,7 @@
 local fs = require("fs")
 local json = require("json")
 local logger = require("logger")
+local classmap = require("engine.classmap")
 local paths = require("engine.paths")
 
 local M = {}
@@ -18,6 +19,7 @@ function M.translations_file()
 end
 
 function M.load_translations()
+    classmap.load()
     local text = paths.read_small(M.translations_file())
     if not text then
         return
@@ -41,7 +43,7 @@ function M.load_translations()
 end
 
 -- Inject.load's two passes: `.class` selectors and [class*="..."] attributes.
-function M.translate(css)
+local function translate_deckthemes(css)
     if not has_mappings then
         return css
     end
@@ -54,6 +56,12 @@ function M.translate(css)
         return mapped and (string.sub(token, 1, 9) .. mapped .. string.sub(token, -2)) or nil
     end)
     return css
+end
+
+-- Then, on Steam's module build, from those names to the new ones
+-- (engine/classmap.lua).
+function M.translate(css)
+    return classmap.rewrite(translate_deckthemes(css))
 end
 
 -- Where /themes_custom/ points. Stock CSS Loader serves it through a

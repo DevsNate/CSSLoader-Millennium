@@ -480,9 +480,12 @@ local STARTUP_HOOK = [[(window.__cssLoaderBoot||(window.__cssLoaderBoot=function
 
 local patches = {
     -- Every window Steam's popup manager creates: after its document is
-    -- written, before Steam renders into it.
+    -- written, before Steam renders into it. Steam's UI code was sp.js until
+    -- December 2026 and is split into hashed chunk~<hex>.js files since.
+    -- Millennium matches this against the file name, unanchored, as a Rust
+    -- regex: no lookarounds, and an invalid pattern drops every plugin's patches.
     {
-        file = [[sp\.js]],
+        file = [[sp\.js|chunk~[0-9a-f]+\.js]],
         find = [[static CreatePopup\([\w$]+,[\w$]+\)\{[\s\S]*?,\{popup:[\w$]+,element:]],
         transforms = {
             {

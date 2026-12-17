@@ -84,8 +84,10 @@ type PagedSettingsProps = {
 };
 
 let pagedSettings: ComponentType<PagedSettingsProps> | undefined;
+// Steam's builds since December 2026 write string literals with backticks.
+const PAGED_SETTINGS_NAME = /["`]PagedSettings["`]/;
 const getPagedSettings = () => pagedSettings ??= findModuleExport((exported: unknown) =>
-  typeof exported === 'function' && Function.prototype.toString.call(exported).includes('"PagedSettings"'),
+  typeof exported === 'function' && PAGED_SETTINGS_NAME.test(Function.prototype.toString.call(exported)),
 ) as ComponentType<PagedSettingsProps> | undefined;
 
 export const SidebarNavigation = (props: SidebarProps) => {

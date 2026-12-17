@@ -1,19 +1,37 @@
-// Applies backend/main.lua's patch to the installed Steam client's sp.js the way
+// Applies backend/main.lua's patch to the installed Steam client's UI code (sp.js
+// in older builds, hashed chunk~*.js files since December 2026) the way
 // Millennium's loopback engine does, together with SteamGridDB's on the same
 // spot if that repo is next to this one, and runs the patched CreatePopup tail.
 // Set STEAM_PATH if Steam isn't in the default folder.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { createBackend } from './lib/lua-backend.mjs';
 
 const steam = process.env.STEAM_PATH ?? 'C:/Program Files (x86)/Steam';
-const spPath = join(steam, 'steamui/sp.js');
-if (!existsSync(spPath)) {
-  console.log(`Serve patch check skipped: no ${spPath}.`);
+const uiPath = join(steam, 'steamui');
+const uiFiles = existsSync(uiPath) ? readdirSync(uiPath).filter((name) => name.endsWith('.js')) : [];
+if (!uiFiles.length) {
+  console.log(`Serve patch check skipped: no Steam UI code in ${uiPath}.`);
   process.exit(0);
 }
+
+// Chunk files are ES modules, sp.js is a classic script.
+const tmp = mkdtempSync(join(tmpdir(), 'css-loader-serve-'));
+process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));
+const assertParses = (name, text) => {
+  if (!/^\s*(?:import|export)\b/m.test(text)) {
+    assert.doesNotThrow(() => new vm.Script(text, { filename: name }), `the patched ${name} must parse`);
+    return;
+  }
+  const file = join(tmp, `${name.replace(/[^\w.-]/g, '_')}.mjs`);
+  writeFileSync(file, text);
+  assert.doesNotThrow(() => execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' }), `the patched ${name} must parse`);
+};
 
 // What a backend's patches look like to Millennium.
 const luaPatches = (file) => {
@@ -42,11 +60,23 @@ const replacement = (text, id) => text
   .replaceAll('#{{self}}', `window.PLUGIN_LIST['${id}']`)
   .replace(/\$|\\(\d)/g, (match, digit) => (digit ? `$${digit}` : '$$'));
 
-const apply = (code, patches, id) => {
+// The one UI file a patch's find matches in, among those its file pattern selects.
+const locate = (file, find) => {
+  const names = uiFiles.filter((name) => new RegExp(file).test(name));
+  assert.ok(names.length, `the file pattern must select Steam's UI code: ${file}`);
+  const hits = names.flatMap((name) => {
+    const count = [...readFileSync(join(uiPath, name), 'utf8').matchAll(new RegExp(find, 'g'))].length;
+    return count ? [{ name, count }] : [];
+  });
+  assert.equal(hits.reduce((sum, hit) => sum + hit.count, 0), 1, `find must match once across ${names.length} files: ${find}`);
+  return hits[0].name;
+};
+
+const apply = (code, patches, id, name) => {
   for (const [file, find, transforms] of patches) {
-    if (!new RegExp(file).test('https://steamloopback.host/sp.js')) continue;
+    if (!new RegExp(file).test(name)) continue;
     const found = new RegExp(find).exec(code);
-    assert.ok(found, `find must match sp.js: ${find}`);
+    assert.ok(found, `find must match ${name}: ${find}`);
     let region = found[0];
     for (const [match, replace] of transforms) {
       assert.ok(new RegExp(match).test(region), `transform must match: ${match}`);
@@ -57,7 +87,6 @@ const apply = (code, patches, id) => {
   return code;
 };
 
-const original = readFileSync(spPath, 'utf8');
 const own = fileURLToPath(new URL('../../backend/main.lua', import.meta.url));
 const patches = luaPatches(own);
 assert.equal(patches.length, 1);
@@ -65,23 +94,27 @@ assert.equal(patches.length, 1);
 // a pipe of about 4 KB, so this has to stay small and fixed.
 const patchBytes = patches[0][0].length + patches[0][1].length + patches[0][2].flat().join('').length;
 assert.ok(patchBytes < 500, `the patch must stay small: ${patchBytes} bytes`);
-assert.equal([...original.matchAll(new RegExp(patches[0][1], 'g'))].length, 1, 'find must match once');
+// Rust's regex crate has no lookarounds or backreferences; one bad pattern drops every plugin's patches.
+assert.ok(!/\(\?[=!<]|\\[1-9]/.test(patches[0][0]), 'the file pattern must be a plain Rust regex');
+assert.ok(new RegExp(patches[0][0]).test('sp.js') && new RegExp(patches[0][0]).test('chunk~1fa4b8f2ff.js'), 'old and new UI file names');
+const uiName = locate(patches[0][0], patches[0][1]);
+const original = readFileSync(join(uiPath, uiName), 'utf8');
 
-let patched = apply(original, patches, 'css-loader');
+let patched = apply(original, patches, 'css-loader', uiName);
 assert.ok(!/\$\d|\\\d/.test(patches[0][2].flat().join('').replace(/\\1/g, '')), 'no stray group references');
 // Plugins are applied by name, so css-loader comes before steamgriddb.
 const sgdb = fileURLToPath(new URL('../../../SteamGridDB-Millennium/backend/main.lua', import.meta.url));
 let coexists = false;
 if (existsSync(sgdb)) {
   const theirs = luaPatches(sgdb).filter(([, , transforms]) => transforms.some(([match]) => match.includes('popup')));
-  patched = apply(patched, theirs, 'steamgriddb');
+  patched = apply(patched, theirs, 'steamgriddb', uiName);
   coexists = true;
   assert.ok(patched.includes("window.PLUGIN_LIST['steamgriddb']"), 'SteamGridDB\'s patch must still apply');
 }
 assert.ok(patched.includes('__cssLoaderBoot'), 'our hook must survive');
 
-// The patched file must still parse. `new Function` parses without running it.
-new Function(patched);
+// The patched file must still parse.
+assertParses(uiName, patched);
 
 // The hook itself, without Steam, evaluating its file through a fake XMLHttpRequest.
 const hook = /\(window\.__cssLoaderBoot\|\|[\s\S]*?\|\|function\(\)\{\}\)\)\(arguments\[0\],([\w$]+)\)/.exec(patched);
@@ -109,4 +142,4 @@ for (const body of [null, '', 'not javascript(', 'undefined']) {
   assert.doesNotThrow(() => fallback('SP Desktop_uid0', {}), `a missing or bad file means no styles, not an error: ${body}`);
 }
 
-console.log(`Serve patch check passed against the installed sp.js (${patchBytes} bytes)${coexists ? ', together with SteamGridDB\'s patch' : ''}.`);
+console.log(`Serve patch check passed against the installed ${uiName} (${patchBytes} bytes)${coexists ? ', together with SteamGridDB\'s patch' : ''}.`);

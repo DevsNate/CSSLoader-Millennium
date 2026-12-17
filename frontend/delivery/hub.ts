@@ -19,8 +19,10 @@ export interface StyleTarget {
 
 export type UiMode = 'desktop' | 'gamepad';
 
-// Before the UI mode is known: the Big Picture window's URL names its user
-// agent, "Valve Steam Gamepad". backend/engine/output.lua uses the same test.
+// The Big Picture and VR windows' URLs name their user agent, "Valve Steam
+// Gamepad". They are gamepad windows whatever the UI mode: the VR dashboard is
+// Big Picture even while desktop Steam is in use. backend/engine/output.lua
+// uses the same test.
 const looksGamepad = (context: TabContext) => context.url.includes('Gamepad');
 
 class StyleHub {
@@ -48,7 +50,7 @@ class StyleHub {
   }
 
   private scopeApplies(scope: Scope, context: TabContext): boolean {
-    const mode = this.uiMode ?? (looksGamepad(context) ? 'gamepad' : 'desktop');
+    const mode = looksGamepad(context) ? 'gamepad' : (this.uiMode ?? 'desktop');
     return scope === 'all' || scope === mode;
   }
 

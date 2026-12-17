@@ -1,7 +1,7 @@
 // Millennium: the SDK's Tabs waits for window.DeckyPluginLoader, which only exists
 // when Decky runs, and shows a spinner forever without it. Steam's own component
-// is found through the tab header that shares its module instead.
-import { DialogButton, Focusable, findModuleByExport } from 'millennium';
+// is found by its source instead.
+import { DialogButton, Focusable, findModuleByExport, findModuleExport } from 'millennium';
 import { createElement, useState, type FC, type ReactNode } from 'react';
 
 interface Tab {
@@ -25,13 +25,37 @@ const isTabHeader = (value: unknown) => {
 
 const REACT_MEMO = Symbol.for('react.memo');
 
+// Steam's gamepad Tabs starts by reading these props. On Steam's module build
+// Millennium returns a whole code chunk as one module, with hundreds of other
+// memo components, so the component is matched by its own source.
+const TABS_SOURCE = /^function[\s\w$]*\([\w$]+\)\{(?:let|const|var)\{activeTab:[\w$]+,autoFocusContents:[\w$]+,[^}]*\btabs:[\w$]+,[^}]*\bonShowTab:[\w$]+/;
+
+const sourceOf = (value: unknown) => {
+  try {
+    return typeof value === 'function' ? Function.prototype.toString.call(value) : '';
+  } catch {
+    return '';
+  }
+};
+
+// The component itself, or a memo of it.
+const isSteamTabs = (value: any) => {
+  if (typeof value === 'function') return TABS_SOURCE.test(sourceOf(value));
+  return value?.$$typeof === REACT_MEMO && TABS_SOURCE.test(sourceOf(value.type));
+};
+
 let steamTabs: FC<TabsProps> | null | undefined;
 
 function findSteamTabs() {
   if (steamTabs !== undefined) return steamTabs;
   try {
-    const module = findModuleByExport((value: unknown) => isTabHeader(value));
-    const found = module && Object.values(module).find((value: any) => value?.$$typeof === REACT_MEMO);
+    let found = findModuleExport((value: unknown) => isSteamTabs(value));
+    if (!found) {
+      // Older builds: the memo next to the tab header, if its source is Tabs'.
+      const module = findModuleByExport((value: unknown) => isTabHeader(value));
+      found = module && Object.values(module).find((value: any) => value?.$$typeof === REACT_MEMO
+        && /\bactiveTab\b/.test(sourceOf(value.type)) && /\bonShowTab\b/.test(sourceOf(value.type)));
+    }
     steamTabs = (found as FC<TabsProps> | undefined) ?? null;
   } catch (error) {
     console.error('[CSS Loader] Could not find the tabs component', error);
