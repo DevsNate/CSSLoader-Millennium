@@ -36,7 +36,7 @@ frontend/                 Millennium side of upstream's frontend
   vendor/                 Committed libraries (generated)
 src/                      Upstream's frontend, same layout; edits marked // Millennium:
 docs/design.md            Where the code went and why
-scripts/                  vendor, sync-upstream, and checks/
+scripts/                  vendor, sync-upstream, class-map*, data/ and checks/
 ```
 
 ## Differences in detail
@@ -78,6 +78,41 @@ This three-way applies upstream's `src/` changes, leaves conflict markers where
 they meet a `// Millennium:` edit, lists what has to be ported by hand (Python
 goes to `backend/engine/` and `backend/main.lua`), then records the new base.
 Nothing is committed. Finish with `pnpm build && pnpm check`.
+
+## Steam's class names
+Since its module build (stable December 2026), Steam uses new class names, and
+DeckThemes' translations end at the old ones. Theme CSS goes through
+DeckThemes' translations, then the bundled class map
+(`backend/engine/classmap.lua`, data in `classmap_data.lua`). The map is
+[Millennium's table](https://github.com/SteamClientHomebrew/Millennium/tree/main/src/class_maps)
+plus our own entries in `scripts/data/class-map-extra.json`:
+
+- `classes`: old names Millennium's table lacks. Each says how it was found.
+- `corrections`: Millennium entries that Steam's code shows to be wrong.
+- `removed`: old names Steam no longer applies anywhere.
+
+To find what's still missing, and add it:
+
+```bash
+# Classes in your themes that Steam's current build doesn't have
+node scripts/class-map-audit.mjs <themes folder> "<Steam>/steamui" audit.json
+# Proposals: <old steamui> is the last build with sp.js, e.g. SteamDatabase/SteamTracking's
+# ClientExtracted/steamui at the commit before sp.js was removed
+node scripts/class-map-match.mjs <old steamui> "<Steam>/steamui" <Millennium class_maps/<build>.json> audit.json matches.json <themes folder>/css_translations.json
+```
+
+`mapped` proposals come from a class's place among its module's neighbours in
+the new code, with its CSS agreeing. `verify` ones match by CSS alone and are
+often wrong: check each where Steam's code applies the class before adding it.
+Then regenerate and check:
+
+```bash
+node scripts/class-map.mjs <Millennium class_maps/<build>.json>
+pnpm check
+```
+
+The generator warns when Millennium's table has caught up with one of our
+entries, so it can be removed.
 
 ## How this port was made
 The port was written with AI assistance (Claude) and reviewed and tested by the

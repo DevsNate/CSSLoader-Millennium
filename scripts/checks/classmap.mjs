@@ -2,6 +2,7 @@
 // Millennium's theme_class_remapper rewrites its own themes. A small table for
 // the rules, then the bundled one, then the switch on Steam's build.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createBackend } from './lib/lua-backend.mjs';
 
 const lua = createBackend();
@@ -43,6 +44,17 @@ lua.run(`require('engine.classmap').reset()`);
 lua.run(`require('engine.classmap').load(require('engine.classmap_data'))`);
 assert.equal(rewrite('button.cXzBZxhPBl7fZs9LODEnc.DialogButton{}'), 'button.VCubv9Yx4Q0-:is(.DialogButton,.v23YCbae3-M-,._1DdCapSLcLM-){}', 'a theme selector from the bundled table');
 
+// Our additions (scripts/data/class-map-extra.json) are in the bundled table,
+// and its corrections replace Millennium's entries.
+const extra = JSON.parse(readFileSync(new URL('../data/class-map-extra.json', import.meta.url), 'utf8'));
+const selector = (classes) => (classes.length === 1 ? `.${classes[0]}` : `:is(${classes.map((c) => `.${c}`).join(',')})`);
+for (const section of ['classes', 'corrections']) {
+  for (const [old, entry] of Object.entries(extra[section] ?? {})) {
+    assert.equal(rewrite(`.${old}{}`), `${selector(entry.new)}{}`, `${section}: ${old} (${entry.key})`);
+  }
+}
+for (const old of Object.keys(extra.removed ?? {})) assert.ok(!(old in (extra.classes ?? {})), `${old} is both mapped and removed`);
+
 // Switched on by Steam's build: off without steamui, off with sp.js, on with chunk files.
 const steamui = 'C:/Steam/steamui';
 const probe = () => {
@@ -56,5 +68,5 @@ assert.equal(probe(), 'false', 'the classic build (sp.js): off');
 lua.run(`files['${steamui}/sp.js'] = nil`);
 assert.equal(probe(), 'true', 'the module build: on');
 
-console.log('Class map check passed: rules, bundled table, Steam build switch.');
+console.log(`Class map check passed: rules, bundled table with ${Object.keys(extra.classes).length} of our classes and ${Object.keys(extra.corrections ?? {}).length} corrections, Steam build switch.`);
 process.exit(0);

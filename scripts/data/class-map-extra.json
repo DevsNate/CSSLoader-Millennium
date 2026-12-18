@@ -1,0 +1,1025 @@
+{
+  "about": "Old Steam class names mapped to Steam's module build, for what Millennium's table (src/class_maps) lacks. scripts/class-map.mjs merges them into the bundled table. \"classes\": added only where Millennium has no entry. \"corrections\": Millennium entries shown wrong in Steam's code; these replace them. \"removed\": old classes Steam no longer applies; nothing to map.",
+  "steam": "Steam stable, December 2026 (module build)",
+  "classes": {
+    "_10WYXtgy82Ezk_gUxaBGLe": {
+      "new": [
+        "pivhpJVbN8U-"
+      ],
+      "key": "CommunityConfigCalloutContainer",
+      "why": "code review: Controller configurator 'choose configuration' button: U(CurrentConfigurationButton,!n&&`pivhpJVbN8U-`).",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_116GSq2HSaJGGhM2mcocSl": {
+      "new": [
+        "xxKtycWiKv4-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1qs9CcewwnXGMe4DBvKYY_ in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini",
+        "Round"
+      ]
+    },
+    "_11Q2_X4_JfqoRwRqmzQakb": {
+      "new": [
+        "j0BUhYRjGwM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _33l5fpEoTZORkBTRCg4adM in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_16alyvCWvtDwRsTAUJsXCx": {
+      "new": [
+        "_6SjNuAtPi1M-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1PWPAOvQSOcqgBUOK6Qjuf in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_17fERhdFtn_kAdYlmq6ebe": {
+      "new": [
+        "nVTnW1tnErA-"
+      ],
+      "key": "PlayingNowBody",
+      "why": "matcher: neighbours 2/2 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1f0dZzzkepidbFYKDYcvUS": {
+      "new": [
+        "M5eNbinGTuM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1CHMXiWOqnIysQxRkfNncU in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1FEOxRmreG9vk8CAKLpQHr": {
+      "new": [
+        "pYdxOvAHP-E-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key bOoe-_rU7t3I14HXKMBMs in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1g0B-RjwkUV0_MDURgy3Bi": {
+      "new": [
+        "PON8X0ze5G8-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key w775QgXXCtmtG8yzEp-2u in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1gJzx0OgstpPqW34DFUKC6": {
+      "new": [
+        "kJMfcnIo664-"
+      ],
+      "key": "Menu",
+      "why": "matcher: neighbours 1/1 chunk~5ad53110ba, CSS 0.94",
+      "themes": [
+        "Catppuccini",
+        "obsidian"
+      ]
+    },
+    "_1I2peGb5rR6xmiLe0J57sC": {
+      "new": [
+        "CG9DLYHpGx4-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2sLzTPnpdniw73JXezyJH2 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1jXShdEo0WfXH66OqPkIyJ": {
+      "new": [
+        "dJqzHJwwVZI-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2hemZcvJgBSV9YvlToW1Zv in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1L7YnMgAtYrMlCCKSzrBjN": {
+      "new": [
+        "h7HWGf5M4k8-"
+      ],
+      "key": "CommunityConfigCalloutPresent",
+      "why": "code review: Same button: strTitleClassNames:U(!n&&`h7HWGf5M4k8-`,i&&`ftUvg838sW0-`).",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1LgIo8fAGnrgqGzZ7rU_9D": {
+      "new": [
+        "dXUGCsJI9Qw-"
+      ],
+      "key": "Light",
+      "why": "code review: Glyph style switch: case 1 (default) returns ih=`dXUGCsJI9Qw-`, as old returned Light.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1n_1Xh8vasUIYlvQ1wpeO1": {
+      "new": [
+        "_9OEsn6DT2WI-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _39dnQ8IrGR0HrxkuazLJEn in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini",
+        "Round"
+      ]
+    },
+    "_1pIhbqWsrCVPaGGYc6fT-H": {
+      "new": [
+        "dNwwI424aTg-"
+      ],
+      "key": "NewIndicator",
+      "why": "code review: Old NewIndicator div shown for one location; new t==3?jsx('div',{className:mAi}), mAi=`dNwwI424aTg-`; same CSS (absolute, green drop-shadow).",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1qkU5JmJUQbfIFAixQ69e0": {
+      "new": [
+        "_3HsNUavUfM0-"
+      ],
+      "key": "ListTitle",
+      "why": "matcher: neighbours 3/1 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1suo0A05iiYmqbvCk66cm_": {
+      "new": [
+        "KHMOydIQBK8-"
+      ],
+      "key": "EventDetailTitle",
+      "why": "matcher: neighbours 2/1 chunk~5ad53110ba, CSS 0.62",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1UqP6137g3eKb07gdY7kI6": {
+      "new": [
+        "Lmmp4NnNW1s-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key KWPmfzNRc-wwIx_1WI7cQ in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1vQ-fSp5czxt2XsVy2T0JO": {
+      "new": [
+        "J5Q5W7w-Ee4-"
+      ],
+      "key": "NoGuides",
+      "why": "code review: Overlay guides: totalpages==0 renders className:`J5Q5W7w-Ee4-` with #AppOverlay_Guides_None.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_1ZlGJxv-xQaABSvaVvMlNq": {
+      "new": [
+        "tkR3-aHpyI4-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1Ph5iLt6Bh7woGXf5RnIPB in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2_KY_e11FV0ftXR2_7TMmP": {
+      "new": [
+        "eNdjZ1XB-fk-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key kT9bBl6aBZQ-0xiRlMWzc in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2_vG6TwMW2XtyLlTEaODH9": {
+      "new": [
+        "bhfWNpXbH4Q-"
+      ],
+      "key": "SliderTrack",
+      "why": "matcher: neighbours 5/1 chunk~1fa4b8f2ff, CSS 1",
+      "themes": [
+        "Catppuccini",
+        "colored toggles",
+        "moreblur",
+        "obsidian"
+      ]
+    },
+    "_23Yxax_GA7taCuX89G-P3n": {
+      "new": [
+        "x5JNDi1xGVU-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1bIiM99nyensOmPZL_As0y in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_26v9mHAi56x63OwY-jxett": {
+      "new": [
+        "uxNRiRH0W-8-"
+      ],
+      "key": "StandardNotificationDescription",
+      "why": "code review: Old A(StandardNotificationDescription, multiline && Multiline); new U(Jki, e.multiline&&`ho1ru92H8AU-`), Jki=`uxNRiRH0W-8-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2Am4u_w_1WdQyBogiGGEbz": {
+      "new": [
+        "dKvSaDEN0Uw-"
+      ],
+      "key": "NotConnectedLabel",
+      "why": "code review: QAM Bluetooth device status (#QuickAccess_Tab_Bluetooth_Not_Connected): className:rkr=`dKvSaDEN0Uw-`, declared first before BluetoothDeviceQuickAccessField.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2auM-VHPU-KKomAWyuWrSV": {
+      "new": [
+        "X7vR4UwyQ10-"
+      ],
+      "key": "Icon",
+      "why": "code review: All three old uses of the notification Icon (pinned span, header icon, toast group icon) use Kki/literal `X7vR4UwyQ10-` in the new code.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2C4wPIysMiFZSKYXmtYAhH": {
+      "new": [
+        "AuVDtv5yya4-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3bFcnDpFpuul8U6GKQ0si3 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2drk7EXk3n_GUWne790J5V": {
+      "new": [
+        "ftUvg838sW0-"
+      ],
+      "key": "DisabledOverride",
+      "why": "code review: Same strTitleClassNames call, the DisabledOverride position: i&&`ftUvg838sW0-`.",
+      "themes": []
+    },
+    "_2gSXCB6PbOlMxslr8hm6dm": {
+      "new": [
+        "_4jbG0oe2QO4-"
+      ],
+      "key": "Container",
+      "why": "code review: Library home scroll panel with strRememberScrollKey 'library-home': className:bXi=`_4jbG0oe2QO4-`; same gradient CSS.",
+      "themes": [
+        "Main Window Gradient"
+      ]
+    },
+    "_2h6KD6p6y4vIgO2Toxx-_K": {
+      "new": [
+        "WRvk-2z-S7U-"
+      ],
+      "key": "StandardTemplate",
+      "why": "code review: Old `let k = l().StandardTemplate` before the AllNotifications/DesktopToast branches; new `let f=Wki;n==4?f=Zki:...` with Wki=`WRvk-2z-S7U-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2MGSmn9lIFnmLVIX49POSx": {
+      "new": [
+        "YhW9H-T-Hto-"
+      ],
+      "key": "Title",
+      "why": "code review: Notification title div: old className:Title, children:title; new className:qki=`YhW9H-T-Hto-`, children:e.title.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2msTK3-o4cp9CtotjGbijT": {
+      "new": [
+        "_17-NpD8qRAE-"
+      ],
+      "key": "DialogBackground",
+      "why": "code review: GamepadPage className builder: e.background==`dialog`&&`_17-NpD8qRAE-`, next to the mapped page classes; same radial gradient CSS.",
+      "themes": [
+        "Catppuccini",
+        "obsidian"
+      ]
+    },
+    "_2ngG3CCc-g0zyXymxnDnM0": {
+      "new": [
+        "Fs9b97xiHiA-"
+      ],
+      "key": "ContainerBackground",
+      "why": "code review: Loading throbber: i!==`transparent`&&`Fs9b97xiHiA-`, as old w!=='transparent'&&ContainerBackground; CSS background #000.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2qYC3gFAkLcB48i6dTz051": {
+      "new": [
+        "S-ML1xJ2g6g-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1ml4SNc3LIyBDHIf8ekVSw in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Round"
+      ]
+    },
+    "_2RrB8_YcnNon138ETVmuGr": {
+      "new": [
+        "EhH2-hoozxs-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3NhMi9WuJr2JESTWRp44zh in Steam 11229305, then Millennium's table",
+      "themes": [
+        "better game icons"
+      ]
+    },
+    "_2s-O5T3qJJYR2AUq4b9jIN": {
+      "new": [
+        "ZLlm68-AqhM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1so1AGD_m_uIBFDEc1ImOu in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2SNXulx2W3j5KZeUm8VpqJ": {
+      "new": [
+        "Z69Xu2rg-jE-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3dgLyDGvg0Xifttzo46wAK in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_2xCT1pUf2c9TICHoMcQE0d": {
+      "new": [
+        "I9cM1cZTYqc-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1ScAL4Y0dGHeXycrpJYkAC in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3-8cByP2koYzHwgZqjvFA": {
+      "new": [
+        "mJ-ovG6Q-Nw-"
+      ],
+      "key": "hoverParent",
+      "why": "code review: Persona avatar: static get hoverClass(){return SNe}, SNe=`mJ-ovG6Q-Nw-`, as old returned hoverParent; friend rows use it.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_30fVm4Rsel-4nUKEiPJgz9": {
+      "new": [
+        "TGHZjszXouA-"
+      ],
+      "key": "StandardTemplateContainer",
+      "why": "code review: Notification component (anchor 'Missing activate function', nUnread/bNewIndicator) passes className:Hki=`TGHZjszXouA-`; JhHtYxS4SAU- and F7S4IYUyOz4- exist only in CSS.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_30M_n3XIKv5anMLmKiahOz": {
+      "new": [
+        "KfbSv-wgypc-"
+      ],
+      "key": "MoveLeft",
+      "why": "code review: Home recent games background: U(vJr, inactive&&OffScreen, r?bJr:yJr), yJr=`KfbSv-wgypc-` is the MoveLeft branch.",
+      "themes": [
+        "Library Customization",
+        "No Home Filter"
+      ]
+    },
+    "_32vdogZvpModD0rwv2fbhE": {
+      "new": [
+        "WYGpYYc27F4-"
+      ],
+      "key": "Diamond",
+      "why": "code review: Cardinal button group: e.shape==`diamond`&&`WYGpYYc27F4-`; CSS rotate(45deg) :before.",
+      "themes": [
+        "Catppuccini",
+        "obsidian"
+      ]
+    },
+    "_36lCIlna5tsMsvonK1uCXx": {
+      "new": [
+        "POoMSpfg8jM-"
+      ],
+      "key": "MainMenu",
+      "why": "code review: inMainMenu&&(o=LYt) and the configurator's r&&(ae=LYt), LYt=`POoMSpfg8jM-`; CSS transparent background.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_39b83mYvwoVaLgo987G5mv": {
+      "new": [
+        "qzVbdPhB8OM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3a8OV6RnNIFEP1qrjio_QS in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3apLK4XGwOjawDa-8X1CUa": {
+      "new": [
+        "Hba2RJde8ao-"
+      ],
+      "key": "Open",
+      "why": "code review: Main menu: U(Menu, n&&`Hba2RJde8ao-`, ...) and the always-open VR variant; CSS .Menu.Open {pointer-events:all; transform}.",
+      "themes": [
+        "No QAM Blur"
+      ]
+    },
+    "_3BGwJlJ63TcWND8KK0xjaH": {
+      "new": [
+        "N88ag1lENrA-"
+      ],
+      "key": "Knockout",
+      "why": "code review: Glyph style switch: case 0 returns ah=`N88ag1lENrA-`, as old returned Knockout.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3C_pTK3Ed-6j5P02srRHtc": {
+      "new": [
+        "U6y70iUTLHc-"
+      ],
+      "key": "ParentAppName",
+      "why": "matcher: neighbours 2/2 chunk~5ad53110ba, CSS 0.92",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3DpEz3_OoDaQqIxOWkZzZe": {
+      "new": [
+        "ErxhA6nTITA-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2DwCtjG1aNwF90x5KQcPtO in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3dydsnWmvqlpzBU8cUO3kf": {
+      "new": [
+        "IwCV8VAmBBE-"
+      ],
+      "key": "MoveRight",
+      "why": "code review: Same ternary, movementRight branch bJr=`IwCV8VAmBBE-`.",
+      "themes": [
+        "Art Hero",
+        "Library Customization",
+        "No Home Filter"
+      ]
+    },
+    "_3fFFsvII7Y2KXNLDk_krOW": {
+      "new": [
+        "D3fuhd6kG6I-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1odBXcjq8-Q8SFXViJa7c6 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3gY4mLHnrT2BFHLbHtQS6S": {
+      "new": [
+        "DnlJfaF8AAs-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key a7zm3SIpPh5wOw8mT0Cqa in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3H9W-9RwwfJktXPkc6EWjR": {
+      "new": [
+        "QlMWzukoRRw-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _11NNMU7s1rEnvE2bfegIiX in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3hEeummFKRey8l5VXxZwxz": {
+      "new": [
+        "ts49d7c2wyQ-"
+      ],
+      "key": "StandardNotificationSubText",
+      "why": "code review: Old A(StandardNotificationSubText, multiline && Multiline); new U(Yki, e.multiline&&...), Yki=`ts49d7c2wyQ-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3j4dI1yA7cRfCvK8h406OB": {
+      "new": [
+        "OySWwOLLxFc-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key kauOU9QnW8Fs0QpxzTBph in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3lDczhulqraStjCitLYJ1K": {
+      "new": [
+        "xOfwJtO8ewM-"
+      ],
+      "key": "Body",
+      "why": "code review: ScrollPanel inner div: className:U(kln,e), ref:this.UpdateRef, kln=`xOfwJtO8ewM-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3NhLu7mTdty7JufpSpz6Re": {
+      "new": [
+        "yyrI0Nka69I-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2KBGD_hHRCfMXm-DDYRbQX in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3nU5IeDnKKFQIHt8jU2TmG": {
+      "new": [
+        "u-mW6oZelJ4-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key eb3U2C9mNpcsxnVO-QAvh in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3OGzUdD_w34cs9CggEMsWn": {
+      "new": [
+        "X-HZNwIIXas-"
+      ],
+      "key": "TurnCameraIcon",
+      "why": "matcher: neighbours 2/2 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3oKFhPrh1lbp-WtA72Q2Yi": {
+      "new": [
+        "nvOZwARKtWQ-"
+      ],
+      "key": "PinnedTemplate",
+      "why": "code review: Old O = PinnedTemplate with Desktop/Web variants; new s=Gki; i==7?...:i==3&&..., Gki=`nvOZwARKtWQ-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3Q8Vc4HcvrUZVLqnC1hTXT": {
+      "new": [
+        "fvpwj2-1xq4-"
+      ],
+      "key": "NintendoSwitchLayoutToggle",
+      "why": "code review: Div wrapping the #Settings_Controller_SwitchLayout toggle: className:UJt=`fvpwj2-1xq4-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3QJwUI_iW1UsvQP3i3qSTS": {
+      "new": [
+        "X6-FM-KWRUY-"
+      ],
+      "key": "SuppressInteraction",
+      "why": "code review: Gamepad header: U(Header,`GamepadMode`,_&&`X6-FM-KWRUY-`,...,h&&`xgLEJxC2C-8-`(OverrideHeaderBackground),...); CSS >:not(.OverridesInteractionSuppression){pointer-events:none}.",
+      "themes": [
+        "top bar padding"
+      ]
+    },
+    "_3qvppfM_u0yn2jrpoUo8RM": {
+      "new": [
+        "GwjmtMACpAo-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _6ctF1zf2MKZRofZdWQXqG in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3r25xcDKWskqjPJJQqVa4S": {
+      "new": [
+        "Sl1Q6e5q144-"
+      ],
+      "key": "Rumble",
+      "why": "code review: Next in the same run as NintendoSwitchLayoutToggle; WJt=`Sl1Q6e5q144-` carries the rumble animation on the controller icon.",
+      "themes": []
+    },
+    "_3rFFUJJVlS0W9hEA3hVEUa": {
+      "new": [
+        "_1e4g6cSVhVg-"
+      ],
+      "key": "Container",
+      "why": "code review: PIN pad root with onCancel/onSecondaryButton and the Details child: className:pca=`_1e4g6cSVhVg-`, declared just before NumericButtonInput.",
+      "themes": [
+        "Catppuccini",
+        "obsidian"
+      ]
+    },
+    "_3RZNatcCUyIOavmOweW6L9": {
+      "new": [
+        "mxYjuHGbhZo-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key r6OCNSBahfTSSDTqXDVqY in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3TTpk5MvyasDWijzOkg8T5": {
+      "new": [
+        "BnO3fvlCACk-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key RT6AHaCqAMuUxGPiv_iUj in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Home Concealer"
+      ]
+    },
+    "_3VoPb4fjRPVGkVfr7yjxuS": {
+      "new": [
+        "mMFIxsfSGuw-"
+      ],
+      "key": "CameraResetIcon",
+      "why": "matcher: neighbours 1/1 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3VQeLk37GAZSmurTc4HPP6": {
+      "new": [
+        "_2Kd9iR6ekFY-"
+      ],
+      "key": "IsSelected",
+      "why": "code review: Storage manager install-folder tab: U(InstallFolder, n&&`_2Kd9iR6ekFY-`); CSS background #3d4450.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3VQUewWB8g6Z5qB4C7dGFr": {
+      "new": [
+        "CejrUD0B-k8-"
+      ],
+      "key": "Container",
+      "why": "code review: Scroll-to-top container root holding the #Generic_ScrollToTop button: className:U(Oln,e), Oln=`CejrUD0B-k8-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3vsfp8LTfydRarXzXDmT55": {
+      "new": [
+        "se-9SZfRYvg-"
+      ],
+      "key": "DlcArt",
+      "why": "code review: Same DLC row: !r&&jsx(ZU,{className:`se-9SZfRYvg-`, item:n}), the art shown when images aren't hidden.",
+      "themes": []
+    },
+    "_3wXHCs-9DWCgZO2nS1_Ib2": {
+      "new": [
+        "I-L7P5K0HUM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2Mc-wW0wAsgehC46aTwBVa in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_3Y72HgnTA3W9eV4Z5OBvWt": {
+      "new": [
+        "q6mo6TFfdDs-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3PAP1PfUymQrLEveRsxQxP in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini",
+        "Round"
+      ]
+    },
+    "_3ZBFoxumQBb1JEVw_DZzaC": {
+      "new": [
+        "mHUNUyJB78w-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3-_jME_xsuvgT3Dvq4bw_q in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Round"
+      ]
+    },
+    "_3ZWs0kB-1tuqQtie9KK-E7": {
+      "new": [
+        "_4nNWbL6J2cI-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key XwgGstGDpIVOjAfg3pK1e in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_4hJJRIcqpBPBsHzQYpd_6": {
+      "new": [
+        "_2Dgy9386Ryw-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3yc1HWeo3r0NEKZDWLfK95 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "_6TGe7-X6PrRRyqOPxNwRd": {
+      "new": [
+        "I-r-wFQ3AGI-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _3FDPeEvssr8wktS3dWB-RO in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini",
+        "Round"
+      ]
+    },
+    "aKZCakHw7WVaUN3j36Nh": {
+      "new": [
+        "mzAzU7-I6qg-"
+      ],
+      "key": "DiscoveryQueueWidget",
+      "why": "matcher: neighbours 1/1 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "bP2Ipgau61tQ0ZGNU5LM": {
+      "new": [
+        "jdXU-D7mYck-"
+      ],
+      "key": "Name",
+      "why": "code review: DLC row: old A(Name, bHideImages&&HideImages), new U(Wva, r&&`g3vWgncxwFs-`), Wva=`jdXU-D7mYck-`; also the shortcut name input.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "cnkoFkzVCby40gJ0jGGS4": {
+      "new": [
+        "kjiBcsaqA8o-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1kSDZm0Cg9anUkTfWFtwdN in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "fPAocvJrqZZbU1JPiuyZ": {
+      "new": [
+        "Y0cOQJk03CI-"
+      ],
+      "key": "FriendsSectionPlayingNow",
+      "why": "matcher: neighbours 1/1 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "h-lNlCUnCRbIcn38-Oqaw": {
+      "new": [
+        "_4wHdhfSncuQ-"
+      ],
+      "key": "PinnedBody",
+      "why": "code review: Pinned notification body div holding the Icon span: new className:Xki=`_4wHdhfSncuQ-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "h782PaUbu8xm3afLFh83E": {
+      "new": [
+        "bLUpcMlenis-"
+      ],
+      "key": "Active",
+      "why": "code review: Music player IconButton: U(IconButton,i&&`bLUpcMlenis-`,t==`large`&&...).",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "J3DO-HZVloRroBWQ4LcSK": {
+      "new": [
+        "LfwdeqflbQQ-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _2Xu3kVHfz2ij-c4aUzmT98 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "JgT6ZW65muFgrXnrRrXyD": {
+      "new": [
+        "jlNNNIYiAYQ-"
+      ],
+      "key": "Foreground",
+      "why": "code review: Controller glyph SVGs: second path className:Y=`jlNNNIYiAYQ-`; CSS matches old Dark/Light rules.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "LeZ61ZeF36k_7RQsGnDnL": {
+      "new": [
+        "cKNTfOJDxI0-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1v4rE5A_gYI_XUSlR_IlQU in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "mKmrOjr9bGjKAolgp9NoD": {
+      "new": [
+        "hZ-dKtI-DOE-"
+      ],
+      "key": "Container",
+      "why": "code review: Vote/discuss/share bar root, flow-children row: className:Pxe=`hZ-dKtI-DOE-`, declared before VoteContainer.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "MS2nBlIVdD81RAR7q2avW": {
+      "new": [
+        "xgLEJxC2C-8-"
+      ],
+      "key": "OverrideHeaderBackground",
+      "why": "code review: Gamepad header (id header): h&&`xgLEJxC2C-8-` in the OverrideHeaderBackground position.",
+      "themes": [
+        "moreblur",
+        "top bar padding"
+      ]
+    },
+    "Ne2AhbYmPfTxwJVmj1FZP": {
+      "new": [
+        "GzKtbjDNI6o-"
+      ],
+      "key": "RelevantColumn",
+      "why": "matcher: neighbours 1/1 chunk~91057a6c77, CSS 1",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "ovxhrUnDLvoSZS4oRSkea": {
+      "new": [
+        "MJ5B-nLHKGM-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1OGNpjV4uWuyEfixDUcDa9 in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "Pc5ZAWD5Eri1SMZssDKF": {
+      "new": [
+        "gTcFLsVvPVE-"
+      ],
+      "key": "ParentGameIcon",
+      "why": "matcher: neighbours 1/1 chunk~5ad53110ba, CSS 1",
+      "themes": [
+        "better game icons"
+      ]
+    },
+    "qVIYlhHPEZjIo9z0OfH6y": {
+      "new": [
+        "ZN9pjfDnehk-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1EJGZLpjcpUub7dfCHCZUp in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "UE_Mse5yL68-_H3qFd0Mm": {
+      "new": [
+        "L7pczLaOYP0-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _207nc4Kas-7zR1DpqbnMqA in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "XDwwwI5FN_vpj5tzfKM-8": {
+      "new": [
+        "CpzepPoZFoA-"
+      ],
+      "key": "Circle",
+      "why": "code review: Same cardinal button group: e.shape==`circle`&&`CpzepPoZFoA-`.",
+      "themes": [
+        "Catppuccini",
+        "obsidian"
+      ]
+    },
+    "xlEVpBeYO1h2tOqErt9fj": {
+      "new": [
+        "WrkY9vjgO-o-"
+      ],
+      "key": null,
+      "why": "matcher: DeckThemes module and key _1RBdpuXQ8gNILSNU1JGlsC in Steam 11229305, then Millennium's table",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "XPWRZeF8Tk3CZOPM9uR6": {
+      "new": [
+        "M7Y4lgo6gPE-"
+      ],
+      "key": "ConfigurationName",
+      "why": "code review: Controller overview: the display_name div, twice around the interstitial animation, className:`M7Y4lgo6gPE-`.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "yjs9mmsKYDARPUPSoBFw3": {
+      "new": [
+        "QeQ6K92V-ik-"
+      ],
+      "key": "Background",
+      "why": "code review: Controller glyph SVGs: first path className:J=`QeQ6K92V-ik-`; CSS .Dark .Background equivalent.",
+      "themes": [
+        "Catppuccini"
+      ]
+    }
+  },
+  "corrections": {
+    "_3mxYyD7R-Jvf3pA84KlxlX": {
+      "new": [
+        "g3vWgncxwFs-"
+      ],
+      "key": "HideImages",
+      "why": "code review: Millennium maps this to jdXU-D7mYck-, which is Name. DLC row: old A(Name, bHideImages&&HideImages), new U(`jdXU-D7mYck-`, r&&`g3vWgncxwFs-`).",
+      "themes": []
+    }
+  },
+  "removed": {
+    "_17dhGq-FsL8xZBes7dOOlN": {
+      "key": "AchievementTitle",
+      "why": "The achievement list was rewritten (#Achievements_Row_*); no class of the old module is applied by any JS.",
+      "themes": [
+        "Catppuccini",
+        "better achievements"
+      ]
+    },
+    "_1UXC2lGcmNTGepRJTwtuH0": {
+      "key": "AchievementList",
+      "why": "Same rewritten achievement list; its CSS survives only as dead rules.",
+      "themes": [
+        "Catppuccini",
+        "Round"
+      ]
+    },
+    "_2PHQwIscEa7Yndfspwck_R": {
+      "key": "OverlayScreenshotManagerContainer",
+      "why": "Never applied, even in the old build (only its export entry exists); its new CSS copy bop5if-cRLE- is in no JS.",
+      "themes": [
+        "Footer Editor"
+      ]
+    },
+    "_3J9OdCswxSe0Vguxo8A17n": {
+      "key": "NintendoSwitchLayoutToggleDesc",
+      "why": "Never applied by code, even in the old build; existed only as a CSS descendant rule.",
+      "themes": [
+        "Catppuccini"
+      ]
+    },
+    "mvXQPo2h9znbzUIQ5M_pk": {
+      "key": "AchievementContent",
+      "why": "Same rewritten achievement list; components and tokens gone from non-localization JS.",
+      "themes": [
+        "better achievements"
+      ]
+    }
+  }
+}
