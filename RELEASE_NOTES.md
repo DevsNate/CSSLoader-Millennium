@@ -1,10 +1,10 @@
 DeckThemes' CSS Loader, running natively in Steam on Windows through [Millennium](https://steambrew.app). Based on [SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader) 2.1.3.
 
-## What's new in 1.1
+## What's new in 1.2
 
-- **Themes work on Steam's December 2026 update.** Steam renamed nearly every class in its interface, so existing themes stopped matching anything, most visibly in Big Picture. CSS Loader now translates themes to the new names as it loads them, using [Millennium's class map](https://github.com/SteamClientHomebrew/Millennium/tree/main/src/class_maps). Themes need no changes. Classes the map doesn't cover yet stay unstyled until it's updated.
-- **SteamVR.** The VR dashboard now gets your Big Picture themes, like it did with the old desktop CSS Loader.
-- **Fixed** first-paint styling, the store's tabs and the settings page on Steam's new build.
+- **More of your themes work on Steam's new build.** CSS Loader now adds its own entries to Millennium's class map: 96 class names Millennium's map doesn't cover yet, found by matching Steam's code before and after the December 2026 update. In Big Picture, theme styles reach more of the interface again, such as the What's New cards on the home screen. Themes need no changes.
+- **Fixed** one entry in Millennium's map that pointed theme rules at the wrong element.
+- Classes Steam renamed before this update, or removed, still can't be translated. Those themes need an update from their authors.
 
 ## Install
 
