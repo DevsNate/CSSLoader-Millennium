@@ -51,7 +51,7 @@ local pyjson = require("engine.pyjson")
 local theme_module = require("engine.theme")
 local utils = require("utils")
 
-local USER_AGENT = "SDH-CSSLoader/9 (css-loader-millennium/1.2.1)"
+local USER_AGENT = "SDH-CSSLoader/9 (css-loader-millennium/1.3)"
 local STORE_ORIGIN = "https://api.deckthemes.com"
 -- Millennium cancels a backend call after 30 seconds.
 local NETWORK_TIMEOUT_SECONDS = 20
