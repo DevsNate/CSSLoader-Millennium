@@ -43,7 +43,8 @@ The external debugging port and `.cef-enable-remote-debugging` are never used.
   the window's document and before it renders into it. The first time, it reads
   the startup script from `localStorage` and evaluates it; that's how the windows
   Steam opens before the frontend has loaded get their styles. Once the frontend
-  is loaded the same hook hands windows to it. The frontend's list has the same
+  is loaded the same hook hands windows to it, even if the startup script
+  was missing or unreadable. The frontend's list has the same
   ids as the startup script, so its arrival changes nothing on screen.
 * **Why a synchronous read and `eval`:** nothing else runs early enough and blocks
   rendering. Millennium serves plugin scripts as deferred modules, and a stylesheet
@@ -62,11 +63,13 @@ The external debugging port and `.cef-enable-remote-debugging` are never used.
   windows until the frontend loads, and the first start after install (or after
   Steam's web cache is cleared) has no startup styles. Scripts over a million
   characters aren't kept, since Steam's own data shares the quota.
-* **The patch is small and fixed in size** (about 300 bytes, no user data).
+* **The patch is small and fixed in size** (about 420 bytes, no user data).
   Millennium v3.6.2 writes every plugin's patches to a pipe of about 4 KB while Steam
   launches its web helper, before anything reads it, so a longer list stops Steam
   from starting (fixed after v3.6.2, #947).
-* **Store/community pages:** render-blocking `<link>` in the served HTML.
+* **Store and Community pages** use render-blocking links in the served HTML.
+  The backend registers replacements before removing the previous styles.
+  A failure leaves the previous hooks in place and the next commit retries.
 * **Quick Access / Main Menu:** hidden when Steam creates them; styled through
   CDP as soon as the target appears, and on every reload through a document
   start script.

@@ -117,7 +117,7 @@ assert.ok(patched.includes('__cssLoaderBoot'), 'our hook must survive');
 assertParses(uiName, patched);
 
 // The hook itself, without Steam, reading the startup script from a fake localStorage.
-const hook = /\(window\.__cssLoaderBoot\|\|[\s\S]*?\|\|function\(\)\{\}\)\)\(arguments\[0\],([\w$]+)\)/.exec(patched);
+const hook = /\(window\.__cssLoaderBoot\|\|[\s\S]*?\}\(\)\)\)\(arguments\[0\],([\w$]+)\)/.exec(patched);
 assert.ok(hook, 'the hook must be findable in the patched code');
 const expression = hook[0].slice(0, hook[0].lastIndexOf('(arguments[0],'));
 // Nothing may wait on Millennium: a synchronous request to millennium.ftp froze
@@ -135,9 +135,15 @@ const seen = [];
 run('SP Desktop_uid0', seen);
 assert.deepEqual(seen, ['SP Desktop_uid0'], 'the kept script handles the window');
 assert.equal(new Function('window', 'localStorage', `return ${expression};`)(target, storage(null)), run, 'it is read only once');
-for (const value of [null, '', 'not javascript(', 'undefined', new Error('storage unavailable')]) {
-  const fallback = build({}, value);
+for (const value of [null, '', 'not javascript(', 'undefined', '42', new Error('storage unavailable')]) {
+  const cold = {};
+  const fallback = build(cold, value);
   assert.doesNotThrow(() => fallback('SP Desktop_uid0', {}), `nothing kept, or something bad, means no styles, not an error: ${value}`);
+  const late = [];
+  cold.PLUGIN_LIST = { 'css-loader': { popupCreated: name => late.push(name) } };
+  fallback('Steam', {});
+  fallback('Steam again', {});
+  assert.deepEqual(late, ['Steam', 'Steam again'], 'later windows still reach the loaded plugin');
 }
 
 console.log(`Serve patch check passed against the installed ${uiName} (${patchBytes} bytes)${coexists ? ', together with SteamGridDB\'s patch' : ''}.`);

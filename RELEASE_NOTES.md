@@ -1,10 +1,11 @@
 DeckThemes' CSS Loader, running natively in Steam on Windows through [Millennium](https://steambrew.app). Based on [SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader) 2.1.3.
 
-## What's new in 1.2
+## CSS Loader 1.2.1
 
-- **More of your themes work on Steam's new build.** CSS Loader now adds its own entries to Millennium's class map: 96 class names Millennium's map doesn't cover yet, found by matching Steam's code before and after the December 2026 update. In Big Picture, theme styles reach more of the interface again, such as the What's New cards on the home screen. Themes need no changes.
-- **Fixed** one entry in Millennium's map that pointed theme rules at the wrong element.
-- Classes Steam renamed before this update, or removed, still can't be translated. Those themes need an update from their authors.
+- Steam can reload without waiting for a file request from CSS Loader. The plugin keeps the previous startup styles in local storage.
+- On a fresh install or after clearing the cache, new windows receive styles as soon as the frontend can supply them. The first window may briefly show Steam's default appearance.
+- CSS Loader can reconnect to a page after losing its session and retry a failed setup.
+- Store and Community pages keep their working styles if a replacement fails to register. CSS Loader retries on the next theme update and recognizes the first stylesheet ID that Millennium assigns.
 
 ## Install
 

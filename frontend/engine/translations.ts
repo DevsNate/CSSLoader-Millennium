@@ -39,9 +39,12 @@ export async function fetchClassMappings(): Promise<boolean> {
 }
 
 export function startClassMappingFetch() {
+  let stopped = false;
+  let retry: ReturnType<typeof setTimeout> | undefined;
   const attempt = async () => {
     const done = await fetchClassMappings().catch(() => false);
-    if (!done) setTimeout(attempt, RETRY_MS);
+    if (!done && !stopped) retry = setTimeout(attempt, RETRY_MS);
   };
   void attempt();
+  return () => { stopped = true; clearTimeout(retry); };
 }

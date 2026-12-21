@@ -77,6 +77,7 @@ end
 
 local web_hooks = {}
 local last_web = nil
+local web_slot = 0
 
 local function scope_applies(scope)
     return scope == "all" or ui_mode == nil or scope == ui_mode
@@ -124,25 +125,38 @@ local function write_web()
     if key == last_web then
         return
     end
-    last_web = key
-
-    M.remove_web_hooks()
     if not paths.ensure_dir(WEB_DIR) then
         logger:warn("Could not create " .. WEB_DIR)
         return
     end
-    for _, entry in ipairs(fs.list(WEB_DIR) or {}) do
-        if entry.is_file then
-            os.remove(entry.path)
-        end
-    end
+
+    -- Stage in the other slot so the last working sheets survive a failed update.
+    local slot = 1 - web_slot
+    local next_hooks = {}
+    local keep = {}
     for index, item in ipairs(list) do
-        local path = fs.join(WEB_DIR, string.format("%02d.css", index))
-        if paths.write_atomic(path, item.css) then
-            local registered, id = pcall(millennium.add_browser_css, paths.slashes(path), item.pattern)
-            if registered and id and id > 0 then
-                web_hooks[#web_hooks + 1] = id
-            end
+        local name = string.format("%d-%02d.css", slot, index)
+        local path = fs.join(WEB_DIR, name)
+        local written = paths.write_atomic(path, item.css)
+        local registered, id
+        if written then
+            registered, id = pcall(millennium.add_browser_css, paths.slashes(path), item.pattern)
+        end
+        -- Millennium starts at ID 0 and returns -1 on failure.
+        if not registered or type(id) ~= "number" or id < 0 then
+            for _, added in ipairs(next_hooks) do pcall(millennium.remove_browser_module, added) end
+            logger:warn("Could not register " .. name .. ". Will retry on the next commit.")
+            return
+        end
+        next_hooks[#next_hooks + 1] = id
+        keep[name] = true
+    end
+
+    M.remove_web_hooks()
+    web_hooks, web_slot, last_web = next_hooks, slot, key
+    for _, entry in ipairs(fs.list(WEB_DIR) or {}) do
+        if entry.is_file and not keep[entry.name] and (entry.name:match("^%d+%.css$") or entry.name:match("^[01]%-%d+%.css$")) then
+            os.remove(entry.path)
         end
     end
 end
@@ -152,6 +166,7 @@ function M.remove_web_hooks()
         pcall(millennium.remove_browser_module, id)
     end
     web_hooks = {}
+    last_web = nil
 end
 
 -- UI mode -----------------------------------------------------------------

@@ -20,7 +20,7 @@ logged = {}
 ready_calls = 0
 env = { USERPROFILE = 'C:/Users/T' }
 
-local next_hook = 0
+local next_hook = -1 -- Millennium returns 0 for the first successful registration.
 local function parent(path) return (path:gsub('/[^/]*$', '')) end
 
 package.preload.http = function() return {

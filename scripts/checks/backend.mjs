@@ -292,7 +292,13 @@ const config = (backend, folder) => backend.getFile(`${THEMES}/${folder}/config_
     '.*https:\\/\\/steamcommunity\\.com.* => desk{}',
     '.*https:\\/\\/store\\.steampowered\\.com.* => desk{}\npad{}',
   ], 'with no UI mode known, every scope; a spec counts once per style');
+  const previous = web();
+  backend.run("local m=require('millennium'); saved_add=m.add_browser_css; m.add_browser_css=function() error('temporarily unavailable') end");
   backend.call('set_ui_mode', 'desktop');
+  assert.deepEqual(web(), previous, 'failed registration leaves the old styles active');
+  backend.run("require('millennium').add_browser_css=function() return -1 end; require('engine.output').commit()");
+  assert.deepEqual(web(), previous, 'a negative registration ID is a failure');
+  backend.run("require('millennium').add_browser_css=saved_add; require('engine.output').commit()");
   assert.deepEqual(web(), [
     '.*https:\\/\\/steamcommunity\\.com.* => desk{}',
     '.*https:\\/\\/store\\.steampowered\\.com.* => desk{}',

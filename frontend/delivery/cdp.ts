@@ -103,6 +103,7 @@ class CdpTab implements StyleTarget {
     if (this.sessionId) return true;
     const reply: any = await ChromeDevToolsProtocol.send('Target.attachToTarget', { targetId: this.info.targetId, flatten: true });
     this.sessionId = reply?.sessionId ?? null;
+    if (this.closed) await this.detach();
     return !!this.sessionId;
   }
 
@@ -116,6 +117,7 @@ class CdpTab implements StyleTarget {
   private async probeNow(): Promise<void> {
     if (!(await this.attach())) return;
     const reply: any = await ChromeDevToolsProtocol.send('Runtime.evaluate', { expression: PROBE, returnByValue: true }, this.sessionId!);
+    if (this.closed || !this.sessionId) return;
     const value = reply?.result?.value;
     if (value === null) {
       this.direct = true;
@@ -129,32 +131,60 @@ class CdpTab implements StyleTarget {
     this.servedLinks = parsed.links > 0;
   }
 
+  private syncing = false;
+  private queued?: { items: StyleItem[]; rebuild: boolean };
+
   async sync(items: StyleItem[], rebuild: boolean) {
-    if (!this.sessionId || this.direct) return;
+    this.queued = { items, rebuild: rebuild || !!this.queued?.rebuild };
+    if (this.syncing) return;
+    this.syncing = true;
+    try {
+      while (this.queued) {
+        const next = this.queued;
+        this.queued = undefined;
+        await this.apply(next.items, next.rebuild);
+      }
+    } finally {
+      this.syncing = false;
+    }
+  }
+
+  private async apply(items: StyleItem[], rebuild: boolean) {
+    const session = this.sessionId;
+    if (!session || this.direct || this.closed) return;
     const key = JSON.stringify(items.map((item) => item.id));
     if (rebuild || key !== this.present || this.servedLinks) {
-      await ChromeDevToolsProtocol.send('Runtime.evaluate', { expression: applyExpression(items, rebuild) }, this.sessionId);
+      await ChromeDevToolsProtocol.send('Runtime.evaluate', { expression: applyExpression(items, rebuild) }, session);
+      if (this.closed || this.sessionId !== session) return;
       this.present = key;
       this.servedLinks = false;
     }
     if (key === this.lastItems) return;
-    this.lastItems = key;
     if (this.scriptId) {
-      await ChromeDevToolsProtocol.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: this.scriptId }, this.sessionId).catch(() => undefined);
+      await ChromeDevToolsProtocol.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: this.scriptId }, session);
+      if (this.closed || this.sessionId !== session) return;
       this.scriptId = null;
     }
-    if (items.length === 0) return;
+    if (items.length === 0) { this.lastItems = key; return; }
+    this.lastItems = '';
     const reply: any = await ChromeDevToolsProtocol.send(
       'Page.addScriptToEvaluateOnNewDocument',
       { source: documentStartSource(items) },
-      this.sessionId,
+      session,
     ).catch(() => null);
+    if (this.closed || this.sessionId !== session) return;
     this.scriptId = reply?.identifier ?? null;
+    if (this.scriptId) this.lastItems = key;
   }
 
   async detach() {
     const sessionId = this.sessionId;
     this.sessionId = null;
+    this.scriptId = null;
+    this.lastItems = '';
+    this.present = '';
+    this.probed = null;
+    this.queued = undefined;
     if (sessionId) await ChromeDevToolsProtocol.send('Target.detachFromTarget', { sessionId }).catch(() => undefined);
   }
 }
@@ -169,6 +199,7 @@ async function refresh(tab: CdpTab) {
   try {
     const before = tab.probed ? JSON.stringify(tab.probed) : '';
     await tab.probe();
+    if (tab.closed) return;
     if (tab.direct) {
       hub.unregister(tab);
       return;
@@ -177,7 +208,9 @@ async function refresh(tab: CdpTab) {
     if (!before) hub.register(tab);
     else if (before !== JSON.stringify(tab.probed)) hub.syncTarget(tab);
   } catch {
-    // Targets come and go; the next check retries.
+    // A surviving target can lose its session. Reattach on the next health check.
+    hub.unregister(tab);
+    await tab.detach();
   }
 }
 
@@ -202,15 +235,21 @@ function forget(targetId: string) {
   tab.closed = true;
   tabs.delete(targetId);
   hub.unregister(tab);
+  void tab.detach();
 }
 
+let checking = false;
 async function healthCheck() {
+  if (checking || !started) return;
+  checking = true;
   try {
     const reply: any = await ChromeDevToolsProtocol.send('Target.getTargets');
+    if (!started) return;
     const infos: TargetInfo[] = reply?.targetInfos ?? [];
     const seen = new Set(infos.map((info) => info.targetId));
     for (const id of [...tabs.keys()]) if (!seen.has(id)) forget(id);
     for (const info of infos) {
+      if (!started) return;
       const tab = tabs.get(info.targetId);
       // A page that reloaded lost its session's state but keeps the target.
       if (tab && !tab.direct && tab.probed) {
@@ -224,10 +263,21 @@ async function healthCheck() {
     }
   } catch (error) {
     console.warn('[CSS Loader] Could not list pages', error);
+  } finally {
+    checking = false;
   }
 }
 
 let started = false;
+let timer: ReturnType<typeof setInterval> | undefined;
+const subscriptions: Array<() => void> = [];
+
+export function stopCdp() {
+  started = false;
+  clearInterval(timer);
+  for (const off of subscriptions.splice(0)) off();
+  for (const id of [...tabs.keys()]) forget(id);
+}
 
 export async function startCdp() {
   if (started) return;
@@ -238,11 +288,12 @@ export async function startCdp() {
   } catch {
     ownTargetId = null;
   }
-  ChromeDevToolsProtocol.on('Target.targetCreated', ({ targetInfo }) => track(targetInfo as TargetInfo));
-  ChromeDevToolsProtocol.on('Target.targetInfoChanged', ({ targetInfo }) => track(targetInfo as TargetInfo));
-  ChromeDevToolsProtocol.on('Target.targetDestroyed', ({ targetId }) => forget(targetId));
+  if (!started) return;
+  subscriptions.push(ChromeDevToolsProtocol.on('Target.targetCreated', ({ targetInfo }) => track(targetInfo as TargetInfo)));
+  subscriptions.push(ChromeDevToolsProtocol.on('Target.targetInfoChanged', ({ targetInfo }) => track(targetInfo as TargetInfo)));
+  subscriptions.push(ChromeDevToolsProtocol.on('Target.targetDestroyed', ({ targetId }) => forget(targetId)));
   await healthCheck();
-  setInterval(healthCheck, HEALTH_CHECK_MS);
+  if (started) timer = setInterval(healthCheck, HEALTH_CHECK_MS);
 }
 
 export function cdpTabCount() {

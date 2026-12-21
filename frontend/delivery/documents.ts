@@ -117,7 +117,9 @@ class DocumentTab implements StyleTarget {
     head.append(...ours);
   }
 
-  dispose() {
+  dispose = () => {
+    this.win.removeEventListener('pagehide', this.dispose);
+    this.win.removeEventListener('unload', this.dispose);
     this.observer?.disconnect();
     this.observer = null;
     hub.unregister(this);
@@ -126,6 +128,10 @@ class DocumentTab implements StyleTarget {
 }
 
 const tabs = new Map<Window, DocumentTab>();
+
+export function stopWindows() {
+  for (const tab of [...tabs.values()]) tab.dispose();
+}
 
 export function trackWindow(win: Window | null | undefined, name = '') {
   if (!win || tabs.has(win)) return;
@@ -136,8 +142,8 @@ export function trackWindow(win: Window | null | undefined, name = '') {
   }
   const tab = new DocumentTab(win, name);
   tabs.set(win, tab);
-  win.addEventListener('pagehide', () => tab.dispose(), { once: true });
-  win.addEventListener('unload', () => tab.dispose(), { once: true });
+  win.addEventListener('pagehide', tab.dispose, { once: true });
+  win.addEventListener('unload', tab.dispose, { once: true });
   hub.register(tab);
 }
 

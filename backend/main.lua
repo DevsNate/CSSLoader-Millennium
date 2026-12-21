@@ -51,7 +51,7 @@ local pyjson = require("engine.pyjson")
 local theme_module = require("engine.theme")
 local utils = require("utils")
 
-local USER_AGENT = "SDH-CSSLoader/9 (css-loader-millennium/1.0)"
+local USER_AGENT = "SDH-CSSLoader/9 (css-loader-millennium/1.2.1)"
 local STORE_ORIGIN = "https://api.deckthemes.com"
 -- Millennium cancels a backend call after 30 seconds.
 local NETWORK_TIMEOUT_SECONDS = 20
@@ -488,9 +488,11 @@ end
 -- The patch stays small and fixed in size. Millennium v3.6.2 writes every
 -- plugin's patches to a pipe of about 4 KB while Steam launches its web helper,
 -- before anything reads it, so a longer list stops Steam from starting.
-local STARTUP_HOOK = [[(window.__cssLoaderBoot||(window.__cssLoaderBoot=function(){try{return(0,eval)(localStorage.getItem("]]
+-- Without cached styles the first window can still predate the frontend.
+-- Resolve the handler again for every later popup in that same session.
+local STARTUP_HOOK = [[(window.__cssLoaderBoot||(window.__cssLoaderBoot=function(){try{var f=(0,eval)(localStorage.getItem("]]
     .. output.STARTUP_KEY
-    .. [["))}catch(e){}}()||function(){}))]]
+    .. [["));if(typeof f=="function")return f}catch(e){}return function(n,w){try{window.PLUGIN_LIST?.['css-loader']?.popupCreated?.(n,w)}catch(e){}}}()))]]
 
 local patches = {
     -- Every window Steam's popup manager creates: after its document is

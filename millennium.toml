@@ -1,7 +1,7 @@
 [plugin]
 id = "css-loader"
 name = "CSS Loader"
-version = "1.2"
+version = "1.2.1"
 author = "DevsNate"
 description = "Loads DeckThemes CSS Loader themes into Steam's desktop and Big Picture windows."
 

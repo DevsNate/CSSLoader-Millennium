@@ -3,7 +3,7 @@
 import './boot';
 import { definePlugin } from 'millennium';
 import { RiPaintFill } from 'react-icons/ri';
-import { startDelivery } from './delivery';
+import { startDelivery, stopDelivery } from './delivery';
 import { setDesktopRouteMode } from './desktop-window/routes';
 import { environment, loadEnvironment } from './engine/environment';
 import { refreshStyles } from './engine/library';
@@ -15,17 +15,22 @@ import upstreamPlugin from '../src/index';
 import { getInstalledThemes, globalState } from '../src/python';
 import { Flags, type Theme } from '../src/ThemeTypes';
 
+let disposed = false;
+let stopTranslations: (() => void) | undefined;
+
 async function startLibrary() {
   await loadSettings();
   await loadEnvironment();
   await refreshStyles();
+  if (disposed) return;
   startDelivery();
 
-  startClassMappingFetch();
+  stopTranslations = startClassMappingFetch();
   if (storeFlag('watch', environment.flags)) await setWatching(true, true);
   // Themes installed before this plugin: learn their DeckThemes categories.
   // One request per call, so other backend calls never wait long behind it.
-  for (let more = true; more;) {
+  if (disposed) { await setWatching(false, true); return; }
+  for (let more = true; more && !disposed;) {
     const step = await backend.refresh_catalog_scopes().catch(() => ({ changed: false, more: false }));
     if (step.changed) await refreshStyles();
     more = step.more;
@@ -36,7 +41,7 @@ const library = startLibrary().catch((error) => console.error('[CSS Loader] Coul
 setLibraryReady(library);
 
 SteamClient.UI.GetUIMode().then(setDesktopRouteMode).catch(() => setDesktopRouteMode(7));
-SteamClient.UI.RegisterForUIModeChanged(setDesktopRouteMode);
+const modeRegistration = SteamClient.UI.RegisterForUIModeChanged(setDesktopRouteMode);
 
 const upstream = upstreamPlugin(serverApi);
 
@@ -44,12 +49,13 @@ const upstream = upstreamPlugin(serverApi);
 // feed the store and settings pages. Millennium mounts it only while it's open.
 const state = globalState!;
 let seenThemes: Theme[] | undefined;
-state.eventBus.addEventListener('stateUpdate', () => {
+const syncPreset = () => {
   const { localThemeList } = state.getPublicState();
   if (localThemeList === seenThemes) return;
   seenThemes = localThemeList;
   state.setGlobalState('selectedPreset', localThemeList.find((theme) => theme.flags.includes(Flags.isPreset) && theme.enabled));
-});
+};
+state.eventBus.addEventListener('stateUpdate', syncPreset);
 getInstalledThemes();
 
 export default definePlugin(() => ({
@@ -58,7 +64,15 @@ export default definePlugin(() => ({
   content: upstream.content,
   titleView: upstream.titleView,
   alwaysRender: upstream.alwaysRender,
-  onDismount: upstream.onDismount,
+  onDismount() {
+    disposed = true;
+    state.eventBus.removeEventListener('stateUpdate', syncPreset);
+    modeRegistration?.unregister();
+    stopTranslations?.();
+    void setWatching(false, true);
+    stopDelivery();
+    upstream.onDismount?.();
+  },
 }));
 
 // Called from Steam's served code (backend/main.lua patches).
