@@ -1,6 +1,7 @@
 // The theme engine lives in the Lua backend (backend/engine). After anything
 // that changes it, the styles are fetched and handed to the windows.
 import { hub, Style } from '../delivery/hub';
+import { saveStartup } from '../delivery/startup';
 import { fromBackendJson } from './files';
 
 type StylesPage = { revision: number; pages: number; styles: Style[] };
@@ -26,6 +27,7 @@ async function fetchStyles(): Promise<void> {
     if (first.revision !== seen || !hub.isReady()) {
       seen = first.revision;
       hub.setStyles(styles);
+      void saveStartup();
     }
     return;
   }

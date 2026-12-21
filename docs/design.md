@@ -33,24 +33,36 @@ The external debugging port and `.cef-enable-remote-debugging` are never used.
 
 ## First paint
 
-* **The backend runs first.** `on_load` reads the themes and writes
-  `startup.js` (the active styles and a small matcher) before it calls
-  `millennium.ready()`. It's rebuilt from the theme files at every start and after
-  every change, so a theme edited while Steam is closed is right straight away, and
-  so is the first start after install.
-* **Every window Steam creates:** Steam's `CreatePopup` is patched when `sp.js` is
-  served (`backend/main.lua` `patches`). The hook runs after Steam writes the
-  window's document and before it renders into it. The first time, it reads
-  `startup.js` synchronously and evaluates it; that's how the windows Steam opens
-  before the frontend has loaded get their styles. Once the frontend is loaded the
-  same hook hands windows to it. The frontend's list has the same ids as the
-  startup file, so its arrival changes nothing on screen.
+* **The startup script:** the backend builds it (the active styles and a small
+  matcher, `engine/output.lua`) at every start and after every change. The
+  frontend keeps the latest one in `localStorage` of Steam's main context (key
+  `css-loader:startup`, `frontend/delivery/startup.ts`), whenever the styles
+  change.
+* **Every window Steam creates:** Steam's `CreatePopup` is patched when its UI
+  code is served (`backend/main.lua` `patches`). The hook runs after Steam writes
+  the window's document and before it renders into it. The first time, it reads
+  the startup script from `localStorage` and evaluates it; that's how the windows
+  Steam opens before the frontend has loaded get their styles. Once the frontend
+  is loaded the same hook hands windows to it. The frontend's list has the same
+  ids as the startup script, so its arrival changes nothing on screen.
 * **Why a synchronous read and `eval`:** nothing else runs early enough and blocks
   rendering. Millennium serves plugin scripts as deferred modules, and a stylesheet
-  added by script doesn't hold back rendering. The file is one the backend generated
-  in its own data folder. If it can't be read or evaluated, windows get their styles
-  when the frontend loads.
-* **The patch is small and fixed in size** (about 400 bytes, no user data).
+  added by script doesn't hold back rendering. If nothing is kept, or it can't be
+  evaluated, windows get their styles when the frontend loads.
+* **Why `localStorage` and not a file:** up to 1.2 the hook read a `startup.js`
+  file with a synchronous request to Millennium's `millennium.ftp`. Millennium
+  serves those requests from a small pool of worker threads it shares with
+  everything else. On a UI reload those threads can all be waiting on windows
+  that are closing, for up to a minute each, so the request didn't finish. The
+  synchronous request held Steam's main context, which kept the threads waiting
+  in turn, until Steam killed it minutes later. `localStorage` is read from memory
+  in the page and waits on nothing.
+* **What it costs:** the kept script is the one from the last time the frontend
+  ran. A theme edited while Steam is closed shows its old styles in the first
+  windows until the frontend loads, and the first start after install (or after
+  Steam's web cache is cleared) has no startup styles. Scripts over a million
+  characters aren't kept, since Steam's own data shares the quota.
+* **The patch is small and fixed in size** (about 300 bytes, no user data).
   Millennium v3.6.2 writes every plugin's patches to a pipe of about 4 KB while Steam
   launches its web helper, before anything reads it, so a longer list stops Steam
   from starting (fixed after v3.6.2, #947).
@@ -87,9 +99,10 @@ Millennium theme is never touched.
   only written by the user's own actions (install, update, delete, presets,
   saving a theme's options); stock also rewrites `config_USER.json` at every start.
 * Settings: Millennium plugin config. The old `STORE` file is imported once.
-* Generated files: `<Steam>\millennium\plugins\css-loader\` (`startup.js`, the last
-  UI mode and the web page CSS files). They can all be deleted; the next start
-  writes them again.
+* Generated files: `<Steam>\millennium\plugins\css-loader\` (the last UI mode and
+  the web page CSS files). They can all be deleted; the next start writes them
+  again. The startup script is kept in Steam's `localStorage` instead (see First
+  paint); a `startup.js` left by 1.2 or older is deleted at start.
 
 ## Deliberate differences from stock
 

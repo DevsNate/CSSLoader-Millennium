@@ -12,7 +12,7 @@ local MAX_FILE_BYTES = 32 * 1024 * 1024
 
 M.MAX_FILE_BYTES = MAX_FILE_BYTES
 M.STEAM_PATH = millennium.steam_path()
--- Generated files (startup styles, web page styles). Millennium skips folders
+-- Generated files (UI mode, web page styles). Millennium skips folders
 -- without a plugin.json or millennium.toml.
 M.DATA_DIR = fs.join(M.STEAM_PATH, "millennium", "plugins", "css-loader")
 

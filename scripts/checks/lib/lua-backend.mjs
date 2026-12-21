@@ -208,4 +208,5 @@ export function createBackend({ source } = {}) {
 }
 
 export const THEMES = 'C:/Users/T/homebrew/themes';
-export const STARTUP_FILE = 'C:/Steam/millennium/plugins/css-loader/startup.js';
+// Written by versions up to 1.2; removed on load since.
+export const OLD_STARTUP_FILE = 'C:/Steam/millennium/plugins/css-loader/startup.js';

@@ -1,6 +1,6 @@
 -- Tab names, ported from upstream's css_inject.py (DEFAULT_MAPPINGS, extend_tabs).
 -- What a resolved tab matches is decided where the window is:
--- frontend/delivery/tabs.ts, and the startup file (engine/output.lua).
+-- frontend/delivery/tabs.ts, and the startup script (engine/output.lua).
 
 local pyjson = require("engine.pyjson")
 

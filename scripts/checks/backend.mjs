@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { createBackend, STARTUP_FILE, THEMES } from './lib/lua-backend.mjs';
+import { createBackend, OLD_STARTUP_FILE, THEMES } from './lib/lua-backend.mjs';
 
 const packed = process.argv.includes('--packed');
 const source = packed
@@ -79,7 +79,7 @@ const config = (backend, folder) => backend.getFile(`${THEMES}/${folder}/config_
   theme(backend, 'Dupe2', { name: 'Same' });
   backend.load();
   assert.equal(backend.evaluate('ready_calls'), '1', 'on_load says it is ready');
-  assert.equal(backend.evaluate('#writes') , '1', 'loading writes only the startup file when there is nothing to style');
+  assert.equal(backend.evaluate('#writes') , '0', 'loading writes nothing when there is nothing to style');
 
   const list = themes(backend);
   assert.deepEqual(list.map((item) => item.name), ['Old', 'Order', 'Same', 'Same_0', 'Sfp'], 'sorted by display name');
@@ -134,13 +134,15 @@ const config = (backend, folder) => backend.getFile(`${THEMES}/${folder}/config_
   theme(backend, 'Off', { name: 'Off', inject: { 'c.css': ['Steam'] } }, { 'c.css': 'c{}', 'config_USER.json': '{"active": false}' });
   theme(backend, 'Dep', { name: 'Dep', inject: { 'd.css': ['Steam'] } }, { 'd.css': 'd{}', 'config_USER.json': '{"active": true}' });
   theme(backend, 'Top', { name: 'Top', dependencies: { Dep: {} }, inject: { 't.css': ['Steam'] } }, { 't.css': 't{}', 'config_USER.json': '{"active": true}' });
+  backend.setFile(OLD_STARTUP_FILE, '(function(){})');
   backend.load();
   assert.deepEqual(backend.json('writes').filter((path) => !path.includes('/css-loader/')), [], 'starting up writes nothing in theme folders');
   assert.equal(config(backend, 'On'), '{ "active" : true }');
   assert.deepEqual(styles(backend).map((style) => style.css), ['d{}', 'a{}', 't{}', 'b{}'], 'dependencies first, then priority');
 
-  const text = backend.getFile(STARTUP_FILE);
-  assert.ok(text.startsWith('(function(d){'), 'the startup file is a script');
+  assert.equal(backend.getFile(OLD_STARTUP_FILE), '', 'the startup file of older versions is gone');
+  const text = backend.call('get_startup_script');
+  assert.ok(text.startsWith('(function(d){'), 'the startup styles are a script');
   const appended = [];
   const popup = {
     location: { href: 'about:blank' },

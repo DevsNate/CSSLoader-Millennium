@@ -1,4 +1,4 @@
--- What the rest of Steam gets from the theme engine, written after every change:
+-- What the rest of Steam gets from the theme engine, rebuilt after every change:
 -- the styles for windows Steam opens before the frontend has loaded, and the
 -- style files Millennium links into store and community pages as it serves them.
 
@@ -12,8 +12,17 @@ local utils = require("utils")
 
 local M = {}
 
-M.STARTUP_FILE = fs.join(paths.DATA_DIR, "startup.js")
-M.STARTUP_URL = "https://millennium.ftp/" .. paths.url_path(M.STARTUP_FILE)
+-- Where the served CreatePopup hook (backend/main.lua) reads the startup script:
+-- localStorage of Steam's main context. The frontend keeps it there.
+M.STARTUP_KEY = "css-loader:startup"
+-- Versions up to 1.2 wrote the script to a file the hook fetched; see main.lua.
+local OLD_STARTUP_FILE = fs.join(paths.DATA_DIR, "startup.js")
+-- Steam's own storage shares the main context's localStorage quota (about 5
+-- million characters), so a larger script isn't kept: windows opened before the
+-- frontend loads then get their styles when it does.
+local STARTUP_LIMIT = 1000000
+
+local startup_script = ""
 
 local UI_MODE_FILE = fs.join(paths.DATA_DIR, "ui-mode")
 local WEB_DIR = fs.join(paths.DATA_DIR, "web")
@@ -39,21 +48,29 @@ local STARTUP_HEAD = [[(function(d){function m(t,u,c,s){if(s.length>2&&s[0]=='~'
     .. [[d.forEach(function(i){if(i.s==(g||v?'desktop':'gamepad'))return;if(i.t.some(function(s){return m(t,u,c,s)})){var e=o.createElement('style');]]
     .. [[e.id=i.i;e.className='css-loader-style';e.textContent=i.c;o.head.appendChild(e)}})}catch(e){}};f.d=d;return f})(]]
 
-local function write_startup()
+local function build_startup()
     local items = {}
     for index, item in ipairs(inject_module.active()) do
         items[index] = pyjson.object({
             { "i", item.id }, { "t", pyjson.array(item.tabs) }, { "c", item.css }, { "s", item.theme.scope },
         })
     end
-    if not paths.ensure_dir(paths.DATA_DIR) then
-        logger:warn("Could not create " .. paths.DATA_DIR)
-        return
+    local script = STARTUP_HEAD .. pyjson.encode(pyjson.array(items)) .. ")"
+    if #script > STARTUP_LIMIT then
+        logger:info(string.format("The startup styles are %d bytes, over %d: windows get them when the frontend loads", #script, STARTUP_LIMIT))
+        script = ""
     end
-    local written, err = paths.write_atomic(M.STARTUP_FILE, STARTUP_HEAD .. pyjson.encode(pyjson.array(items)) .. ")")
-    if not written then
-        logger:warn("Could not save the startup styles: " .. tostring(err))
-    end
+    startup_script = script
+end
+
+-- The startup script for the frontend to keep in localStorage ("" when there's
+-- none to keep).
+function M.startup_script()
+    return startup_script
+end
+
+function M.remove_old_startup_file()
+    os.remove(OLD_STARTUP_FILE)
 end
 
 -- Web pages ---------------------------------------------------------------
@@ -170,9 +187,10 @@ end
 -- never fails the change itself: the open windows still get it.
 function M.commit()
     revision = revision + 1
-    local ok, err = pcall(write_startup)
+    local ok, err = pcall(build_startup)
     if not ok then
-        logger:warn("Could not save the startup styles: " .. tostring(err))
+        startup_script = ""
+        logger:warn("Could not build the startup styles: " .. tostring(err))
     end
     ok, err = pcall(write_web)
     if not ok then

@@ -32,8 +32,8 @@ class StyleHub {
   private ready = false;
   private startupRead = false;
 
-  // The served CreatePopup evaluates the backend's startup file the first time
-  // it runs, just before it calls popupCreated. Same styles and ids as the
+  // The served CreatePopup evaluates the startup script (kept by ./startup) the
+  // first time it runs, just before it calls popupCreated. Same styles and ids as the
   // backend's list, so windows keep them when that list arrives.
   private readStartup() {
     if (this.startupRead) return;

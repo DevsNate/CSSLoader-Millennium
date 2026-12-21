@@ -172,6 +172,14 @@ function get_styles(page)
     return output.styles_page(math.max(0, math.floor(tonumber(page) or 0)))
 end
 
+-- The script windows get their styles from before the frontend loads, for the
+-- frontend to keep in localStorage ("" means keep none). See STARTUP_HOOK.
+---@ffi
+---@return string
+function get_startup_script()
+    return output.startup_script()
+end
+
 ---@ffi
 ---@param name string
 ---@param state boolean
@@ -464,19 +472,25 @@ end
 
 -- First paint -------------------------------------------------------------
 -- The windows Steam opens before the frontend has loaded (the first desktop or
--- Big Picture window) get their styles from engine/output.lua's startup file,
--- which on_load builds from the theme files before Millennium lets anything
--- load. Steam's CreatePopup reads it the first time it runs, and synchronously,
--- so the styles are in the window before Steam renders into it. A script tag
--- can't do that: Millennium serves plugin scripts as deferred modules, and a
--- stylesheet added by script doesn't hold back rendering.
+-- Big Picture window) get their styles from engine/output.lua's startup script.
+-- The frontend keeps the latest one in localStorage of Steam's main context, and
+-- Steam's CreatePopup reads it from there the first time it runs. The read is
+-- synchronous, so the styles are in the window before Steam renders into it. A
+-- script tag can't do that: Millennium serves plugin scripts as deferred
+-- modules, and a stylesheet added by script doesn't hold back rendering.
+--
+-- localStorage is read from memory in the page itself. Versions up to 1.2 read a
+-- file over Millennium's millennium.ftp instead, with a synchronous request:
+-- when Millennium's worker threads were all waiting (on a UI reload they wait up
+-- to a minute on windows that are closing), the request never finished and
+-- Steam's main context stopped until Steam killed it minutes later.
 --
 -- The patch stays small and fixed in size. Millennium v3.6.2 writes every
 -- plugin's patches to a pipe of about 4 KB while Steam launches its web helper,
 -- before anything reads it, so a longer list stops Steam from starting.
-local STARTUP_HOOK = [[(window.__cssLoaderBoot||(window.__cssLoaderBoot=function(){try{var x=new XMLHttpRequest;x.open("GET","]]
-    .. output.STARTUP_URL
-    .. [[",!1);x.send();return(0,eval)(x.responseText)}catch(e){}}()||function(){}))]]
+local STARTUP_HOOK = [[(window.__cssLoaderBoot||(window.__cssLoaderBoot=function(){try{return(0,eval)(localStorage.getItem("]]
+    .. output.STARTUP_KEY
+    .. [["))}catch(e){}}()||function(){}))]]
 
 local patches = {
     -- Every window Steam's popup manager creates: after its document is
@@ -503,6 +517,7 @@ local patches = {
 local function on_load()
     local started = os.clock()
     local ok, err = pcall(function()
+        output.remove_old_startup_file()
         output.load_ui_mode()
         classes.load_translations()
         loader.load()

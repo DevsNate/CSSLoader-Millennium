@@ -24,7 +24,7 @@ map `decky-frontend-lib` and the small libraries to this repository's copies.
 backend/main.lua          Lua backend entry: the calls the frontend makes, DeckThemes
                           requests, and the Steam patch for first paint
 backend/engine/           Port of upstream's Python theme engine (Loader, Theme,
-                          ThemePatch, ...) and what it writes: the startup styles
+                          ThemePatch, ...) and what it makes: the startup styles
                           and store page styles
 frontend/                 Millennium side of upstream's frontend
   index.tsx               Entry
@@ -62,9 +62,12 @@ In `Steam/millennium/plugins/css-loader/`:
 
 | File | What it holds |
 |---|---|
-| `startup.js` | The enabled styles, so windows Steam opens before the plugin has loaded are themed at first paint |
 | `ui-mode` | The last mode used, desktop or Big Picture, for store pages opened before the plugin loads |
 | `web/*.css` | Styles for store and community pages |
+
+The startup styles, for windows Steam opens before the plugin has loaded, are
+kept in `localStorage` of Steam's main context (`css-loader:startup`), not in a
+file; see `docs/design.md`, First paint.
 
 Settings, including the DeckThemes login, are kept in Millennium's config,
 `Steam/millennium/config/config.json`, in plain text.

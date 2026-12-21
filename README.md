@@ -48,11 +48,10 @@ Your settings and DeckThemes login are kept in Millennium's config, `Steam/mille
 | `homebrew\themes\<theme>\` | Installed themes, each with `config_USER.json`, your options for it |
 | `homebrew\themes\<name>.profile\` | Your saved profiles |
 | `homebrew\themes\css_translations.json` | Steam's current class names, from DeckThemes, so older themes keep working |
-| `css-loader\startup.js` | Your enabled styles, so every Steam window is themed at first paint |
 | `css-loader\ui-mode` | The last mode used, desktop or Big Picture |
 | `css-loader\web\*.css` | Styles for Steam's store and community pages |
 
-`homebrew` is in `%USERPROFILE%`; `css-loader` is in `Steam/millennium/plugins`.
+`homebrew` is in `%USERPROFILE%`; `css-loader` is in `Steam/millennium/plugins`. A copy of your enabled styles is also kept in Steam's own browser storage, so every Steam window is themed at first paint.
 
 ## Building from source
 See [DEVELOPMENT.md](DEVELOPMENT.md) for building, the project layout and updating from upstream.

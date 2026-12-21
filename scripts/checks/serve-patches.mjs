@@ -116,30 +116,28 @@ assert.ok(patched.includes('__cssLoaderBoot'), 'our hook must survive');
 // The patched file must still parse.
 assertParses(uiName, patched);
 
-// The hook itself, without Steam, evaluating its file through a fake XMLHttpRequest.
+// The hook itself, without Steam, reading the startup script from a fake localStorage.
 const hook = /\(window\.__cssLoaderBoot\|\|[\s\S]*?\|\|function\(\)\{\}\)\)\(arguments\[0\],([\w$]+)\)/.exec(patched);
 assert.ok(hook, 'the hook must be findable in the patched code');
 const expression = hook[0].slice(0, hook[0].lastIndexOf('(arguments[0],'));
-const requests = [];
-const reading = (body) => class {
-  open(method, url, async) { requests.push({ method, url, async }); }
-  send() { if (body === null) throw new Error('offline'); this.responseText = body; }
-};
-const build = (target, body) => new Function('window', 'XMLHttpRequest', `return ${expression};`)(target, reading(body));
+// Nothing may wait on Millennium: a synchronous request to millennium.ftp froze
+// Steam when Millennium's worker threads were busy (backend/main.lua).
+assert.ok(!/XMLHttpRequest|fetch\(|millennium\.ftp/.test(expression), 'the hook makes no request');
+const reads = [];
+const storage = (value) => ({ getItem(key) { reads.push(key); if (value instanceof Error) throw value; return value; } });
+const build = (target, value) => new Function('window', 'localStorage', `return ${expression};`)(target, storage(value));
 
 const target = {};
 const script = '(function(n,w){w.push(n)})';
 const run = build(target, script);
-assert.equal(requests.length, 1, 'one read, when the hook is first defined');
-assert.equal(requests[0].async, false, 'the read is synchronous, so styles are in before Steam renders');
-assert.equal(requests[0].url, 'https://millennium.ftp/C%3A/Steam/millennium/plugins/css-loader/startup.js');
+assert.deepEqual(reads, ['css-loader:startup'], 'one read, when the hook is first defined');
 const seen = [];
 run('SP Desktop_uid0', seen);
-assert.deepEqual(seen, ['SP Desktop_uid0'], 'the file\'s function handles the window');
-assert.equal(new Function('window', `return ${expression};`)(target), run, 'it is read only once');
-for (const body of [null, '', 'not javascript(', 'undefined']) {
-  const fallback = build({}, body);
-  assert.doesNotThrow(() => fallback('SP Desktop_uid0', {}), `a missing or bad file means no styles, not an error: ${body}`);
+assert.deepEqual(seen, ['SP Desktop_uid0'], 'the kept script handles the window');
+assert.equal(new Function('window', 'localStorage', `return ${expression};`)(target, storage(null)), run, 'it is read only once');
+for (const value of [null, '', 'not javascript(', 'undefined', new Error('storage unavailable')]) {
+  const fallback = build({}, value);
+  assert.doesNotThrow(() => fallback('SP Desktop_uid0', {}), `nothing kept, or something bad, means no styles, not an error: ${value}`);
 }
 
 console.log(`Serve patch check passed against the installed ${uiName} (${patchBytes} bytes)${coexists ? ', together with SteamGridDB\'s patch' : ''}.`);
