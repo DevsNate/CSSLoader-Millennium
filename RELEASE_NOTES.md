@@ -1,22 +1,16 @@
-DeckThemes' CSS Loader, running natively in Steam on Windows through [Millennium](https://steambrew.app). Based on [SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader) 2.1.3.
+## What's changed
 
-## CSS Loader 1.2.1
+- Steam can reload without waiting for CSS Loader to read theme files. Saved styles are ready when Steam starts.
+- Fixed themes failing to appear in new windows after a fresh install or cache reset. The first window may briefly show Steam's default styling.
+- CSS Loader now reconnects when it loses contact with a page. Store and Community pages keep their current styles if a theme update fails, and CSS Loader tries again on the next update.
+- Theme searches now handle special characters correctly. **Load More** keeps your filters and sign-in, and older searches can no longer overwrite newer results.
 
-- Store searches preserve special characters, filters and sign-in across pages. Late replies no longer replace newer results.
-- Steam can reload without waiting for a file request from CSS Loader. The plugin keeps the previous startup styles in local storage.
-- On a fresh install or after clearing the cache, new windows receive styles as soon as the frontend can supply them. The first window may briefly show Steam's default appearance.
-- CSS Loader can reconnect to a page after losing its session and retry a failed setup.
-- Store and Community pages keep their working styles if a replacement fails to register. CSS Loader retries on the next theme update and recognizes the first stylesheet ID that Millennium assigns.
+## Install or update
 
-## Install
+1. Install [Millennium](https://steambrew.app/) with Starlight support if you haven't already.
+2. Download `css-loader.star` from **Assets** and copy it to `Steam/millennium/plugins/`, replacing the previous file if prompted.
+3. Restart Steam and make sure **CSS Loader** is enabled in Millennium's plugin settings.
 
-1. Download `css-loader.star` below.
-2. Put it in `Steam\millennium\plugins\`, replacing the old one.
-3. Restart Steam and enable CSS Loader in Millennium's plugin settings.
+Open **CSS Loader** in Millennium's desktop sidebar to manage themes. Installed themes also work in Big Picture without Plugins Hub.
 
-## Requirements
-
-- A Starlight-capable Millennium.
-- In Big Picture, the panel is reached through the [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin. On the desktop, it's in Millennium's sidebar.
-
-Tested on Windows with Steam build 1797451042 and a local build of Millennium 3.8.0.
+In Big Picture, use [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) to open the panel from Quick Access.
