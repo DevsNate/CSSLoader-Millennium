@@ -18,3 +18,5 @@ DeckThemes' CSS Loader, running natively in Steam on Windows through [Millennium
 
 - A Starlight-capable Millennium.
 - In Big Picture, the panel is reached through the [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin. On the desktop, it's in Millennium's sidebar.
+
+Tested on Windows with Steam build 1797451042 and a local build of Millennium 3.8.0.

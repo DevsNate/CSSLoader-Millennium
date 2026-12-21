@@ -26,6 +26,8 @@ Make Steam look the way you want. Browse hundreds of community themes from [Deck
 - **Steam desktop:** open Millennium's sidebar and select **CSS Loader**. The store and the settings open in their own window.
 - **Big Picture:** the panel is in the Quick Access menu through the optional [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin. Installed themes apply without it.
 
+On first launch, Steam may briefly show its default styles while CSS Loader prepares your themes. Later launches reuse cached styles. You can change themes without clearing the cache.
+
 The panel lists your installed themes with a toggle each; expand a theme to change its options. The download button opens the store, and the cog opens the settings: Themes, Profiles, Settings, Donate and Credits.
 
 ## Themes from your Steam Deck
@@ -37,7 +39,7 @@ Themes live in `%USERPROFILE%\homebrew\themes`, the same folder and the same for
 ## Installation
 1. Install [Millennium](https://steambrew.app)
 2. Download the latest release from [Releases](https://github.com/DevsNate/CSSLoader-Millennium/releases)
-3. Copy `css-loader.star` into `Steam/millennium/plugins` (requires a Starlight-capable Millennium, verified with v3.6.2)
+3. Copy `css-loader.star` into `Steam/millennium/plugins` (requires a Starlight-capable Millennium)
 4. Restart Steam and enable CSS Loader in Millennium's plugin settings
 
 ## Files the plugin writes
