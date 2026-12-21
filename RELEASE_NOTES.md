@@ -2,6 +2,7 @@ DeckThemes' CSS Loader, running natively in Steam on Windows through [Millennium
 
 ## CSS Loader 1.2.1
 
+- Store searches preserve special characters, filters and sign-in across pages. Late replies no longer replace newer results.
 - Steam can reload without waiting for a file request from CSS Loader. The plugin keeps the previous startup styles in local storage.
 - On a fresh install or after clearing the cache, new windows receive styles as soon as the frontend can supply them. The first window may briefly show Steam's default appearance.
 - CSS Loader can reconnect to a page after losing its session and retry a failed setup.

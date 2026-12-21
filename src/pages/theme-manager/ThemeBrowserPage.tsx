@@ -114,7 +114,6 @@ export const ThemeBrowserPage: FC = () => {
             themeArr={themeArr}
             themeArrVarName="browseThemeList"
             origSearchOpts={searchOpts}
-            paramStrFilterPrepend="CSS."
             fetchPath="/themes"
             setSnapIndex={setSnapIndex}
           />

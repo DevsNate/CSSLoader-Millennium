@@ -102,7 +102,6 @@ export function StarredThemesPage() {
             themeArr={themeArr}
             themeArrVarName="starredThemeList"
             origSearchOpts={searchOpts}
-            paramStrFilterPrepend="CSS."
             fetchPath="/users/me/stars"
             setSnapIndex={setSnapIndex}
           />

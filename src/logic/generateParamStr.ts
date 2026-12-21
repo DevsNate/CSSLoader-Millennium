@@ -4,13 +4,9 @@ export function generateParamStr(origSearchOpts: any, filterPrepend: string = ""
   if (filterPrepend) {
     searchOpts.filters = filterPrepend + searchOpts.filters;
   }
-  let paramString = "?";
-  Object.keys(searchOpts).forEach((key, i) => {
-    // @ts-ignore  typescript doesn't know how object.keys works 🙄
-    if (searchOpts[key]) {
-      // @ts-ignore
-      paramString += `${i !== 0 ? "&" : ""}${key}=${searchOpts[key]}`;
-    }
-  });
-  return paramString;
+  // Millennium: preserve literal &, #, + and Unicode in user queries.
+  return "?" + Object.keys(searchOpts)
+    .filter(key => searchOpts[key])
+    .map(key => encodeURIComponent(key) + "=" + encodeURIComponent(searchOpts[key]))
+    .join("&");
 }
